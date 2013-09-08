@@ -1,3 +1,4 @@
+```
 namespace nom
 {
   class SDL_Drawable
@@ -102,3 +103,4 @@ void TTcards::Draw ( void )
 
   // onwards, progress, or so it seems!
 }
+```
