@@ -6,4 +6,6 @@ Welcome to the nomlib wiki!
 
 ## Contributing
 
-[CPP_Style_Guide](https://github.com/i8degrees/nomlib/wiki/CPP_Style_Guide)
+- Style Guides
+  * [C++ Style](https://github.com/i8degrees/nomlib/wiki/CPP_Style_Guide)
+  * [Git Commit Messages](https://github.com/i8degrees/nomlib/wiki/git_commit_message_style_guide)
