@@ -1,7 +1,5 @@
 # C++ Style Guide #
 
-[TOC]
-
 C++ is the main development language used by nomlib.
 
 The goal of this guide is to manage the many complexities of C++ by describing in detail the dos and don'ts of writing C++ code for this library. These rules exist to keep the code base manageable while still allowing coders to use C++ language features productively.
@@ -1229,3 +1227,5 @@ Prefer using **NOM_LOG_INFO** and **NOM_LOG_ERR** for logging output, and **NOM_
 ## References ##
 
 1. http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
+2. http://geosoft.no/development/cppstyle.html
+3. http://www.wxwidgets.org/develop/standard.htm#no_ternarywithobjects
