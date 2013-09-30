@@ -1,5 +1,7 @@
 # C++ Style Guide #
 
+[TOC]
+
 C++ is the main development language used by nomlib.
 
 The goal of this guide is to manage the many complexities of C++ by describing in detail the dos and don'ts of writing C++ code for this library. These rules exist to keep the code base manageable while still allowing coders to use C++ language features productively.
@@ -20,7 +22,7 @@ All header files must include a **#define** guard to prevent multiple inclusion,
 #ifndef NOMLIB_TEMPLATE_HPP
 #define NOMLIB_TEMPLATE_HPP
 
-...
+// ...
 
 #endif // include guard defined
 ```
@@ -69,7 +71,7 @@ Unnamed namespaces in **.cpp** files are strongly discouraged. The name of names
 ```c++
 namespace nom {
 
-...
+// ...
 
 } // namespace nom
 ```
@@ -84,7 +86,7 @@ namespace nom {
 namespace nom {
   namespace json {
 
-...
+// ...
 
   } // namespace json
 } // namespace nom
@@ -145,6 +147,28 @@ Static or global variables of class type are forbidden: they cause hard-to-find 
 
 Avoid doing complex initialization in constructors (in particular, initialization that can fail or that require virtual method calls).
 
+* Always add a constructor to the class, even if the constructor does nothing. Yes, even if the class is a pure abstract interface.
+
+```
+class IDrawable
+{
+  public:
+    IDrawable ( void ) {}
+};
+```
+
+### Destructors ###
+
+Always add the destructor to the class, even if the destructor does nothing. Yes, even if the class is a pure abstract interface.
+
+```
+class Sprite
+{
+  public:
+    ~Sprite ( void ) {}
+};
+```
+
 ### Initialization ###
 
 If your class defines member variables, you must provide an in-class initializer for every member variable or write a constructor (which can be a default constructor). If you do not declare any constructors yourself then the compiler will generate a default constructor for you, which may leave some fields uninitialized or initialized to inappropriate values.
@@ -161,9 +185,40 @@ Use delegating and inheriting constructors when they reduce boilerplate and impr
 
 Use a **struct** only for passive objects that carry data; everything else is a **class**.
 
+### Inheritance ###
+
+Prefer composition to inheritance. Use inheritance when it makes most sense. When using inheritance, make it **public**.
+
+* Do not overuse implementation inheritance; try to restrict use to "is-a" case:
+
+```
+class Sprite
+{
+  // ...
+};
+
+class SpriteBatch:
+                    public Sprite // "is-a" Sprite
+{
+  // ...
+};
+
+class AnimatedSprite:
+                      public SpriteBatch // "is-a" SpriteBatch
+{
+  // ...
+};
+```
+
+* Make your destructor **virtual** when appropriate. If your class has virtual methods, its destructor should be virtual. If you anticipate your class to be inherited, your destructor should be virtual.
+
+* Limit the use of protected to those member functions that might need to be accessed from subclasses. Note that [data members should be private](#Access Control).
+
+* When redefining an inherited virtual function, explicitly declare it **virtual** in the declaration of the derived class. Rationale: If **virtual** is omitted, the reader has to check all ancestors of the class in question to determine if the function is virtual or not.
+
 ### Multiple Inheritance ###
 
-Only very rarely is multiple implementation inheritance actually useful. It is only acceptable when, at most, one of the base classes has an implementation; all other base classes must be pure abstract interface classes tagged with the **I** prefix.
+Only very rarely is multiple implementation inheritance more useful than it is dangerous. It is only acceptable when, at most, one of the base classes has an implementation; all other base classes must be pure abstract interface classes tagged with the **I** prefix.
 
 ### Interfaces ###
 
@@ -179,7 +234,7 @@ Make data members private, and provide access to them through accessor functions
 
 [TODO: The definitions of accessors are usually inlined in the header file.]
 
-See also [Inheritance] and [Function Names].
+See also [Inheritance](#Inheritance) and [Function Names](#Function Names).
 
 ### Declaration Order ###
 
@@ -244,7 +299,7 @@ Most classes should interact with other classes solely through their public memb
 
 ## Exceptions ##
 
-[TODO]
+Usage of C++ exceptions are not allowed due to (possibly biased?) performance concerns.
 
 ## Run-Time Type Information (RTTI) ##
 
@@ -296,7 +351,7 @@ Some people -- including some textbook authors and even my own assumption during
 ```c++
 for ( unsigned int i = foo.Length () - 1; i >= 0; --i )
 {
-  ...
+  // ...
 }
 ```
 
@@ -448,17 +503,17 @@ The names of all types — classes, structs, typedefs, and enums — have the sa
 // classes and structs
 class UrlTable
 {
-  ...
+  // ...
 }
 
 class UrlTableTester
 {
-  ...
+  // ...
 }
 
 struct UrlTableProperties
 {
-  ...
+  // ...
 }
 
 // typedefs
@@ -467,7 +522,7 @@ typedef std::hash_map<UrlTableProperties *, std::string> PropertiesMap;
 // enums
 enum UrlTableErrors
 {
-  ...
+  // ...
 }
 ```
 
@@ -515,7 +570,7 @@ struct UrlTableProperties
 See [Structs vs. Classes] for a discussion of when to use a struct versus a class.
 
 ### Constant Names ###
-
+<a id="Constant Names"></a>
 Constant names must be all uppercase, with underscores in between the words.
 
 ```c++
@@ -538,7 +593,7 @@ Accessors and mutators -- getter and setter functions -- should match the name o
 class MyClass
 {
   public:
-    ...
+    // ...
     int num_entries() const
     {
       return num_entries_;
@@ -566,10 +621,10 @@ Enumerators should be named like [Class Names], i.e.: **EnumName**.
 
 ### Macro Names ###
 
-Macros must be in all uppercase letters, following the same rules as [Constant Names].
+Macros must be in all uppercase letters, following the same rules as [Constant Names](#Constant Names).
 
 ```c++
-#define ROUND(x) ...
+#define ROUND(x) // ...
 #define PI_ROUNDED 3.0
 ```
 
@@ -636,7 +691,7 @@ Every class definition should have an accompanying comment that describes what i
 // Platform-agnostic file path handling
 class
 {
-  ...
+  // ...
 };
 ```
 
@@ -666,7 +721,7 @@ Types of things to mention in comments at the function declaration:
 // Platform-agnostic file path handling
 class
 {
-  ...
+  // ...
   // Resize the video surface, using an available rescaling algorithm.
   //
   // See the ResizeAlgorithm enum for choices.
@@ -714,58 +769,288 @@ const int NUM_TEST_CASES = 6;
 In your implementation you should have comments in tricky, non-obvious, interesting, or important parts of your code.
 
 #### Class Data Members ####
-[TODO]
+
+Tricky or complicated code blocks should have comments before them. Example:
+
+```c++
+// Divide result by two, taking into account that x
+// contains the carry from the add.
+for ( int i = 0; i < result->size(); i++)
+{
+  x = ( x << 8 ) + ( * result )[ i ];
+  ( * result )[ i ] = x >> 1;
+  x& = 1;
+}
+```
 
 #### Line Comments ####
-[TODO]
+
+Also, lines that are non-obvious should get a comment at the end of the line. These end-of-line comments should be separated from the code by 2 spaces. Example:
+
+```c++
+// If we have enough memory, mmap the data portion too.
+mmap_budget = std::max<nom::int64>(0, mmap_budget - index_->length() );
+if ( mmap_budget >= data_size_ && ! MmapData ( mmap_chunk_bytes, mlock ) )
+{
+  return; // Error already logged.
+}
+```
+
+Note that there are both comments that describe what the code is doing, and comments that mention that an error has already been logged when the function returns.
+
+If you have several comments on subsequent lines, it can often be more readable to line them up:
+
+```c++
+DoSomething();                  // Comment here so the comments line up.
+DoSomethingElseThatIsLonger();  // Comment here so there are two spaces between
+                                // the code and the comment.
+{ // One space before comment when opening a new scope is allowed,
+  // thus the comment lines up with the following comments and code.
+  DoSomethingElse();  // Two spaces before line comments normally.
+}
+
+DoSomething(); /* For trailing block comments, one space is fine. */
+```
 
 #### nullptr/NULL, true/false, 1, 2, 3, ... ####
-[TODO]
+
+When you pass in a null pointer, boolean, or literal integer values to functions, you should consider adding a comment about what they are, or make your code self-documenting by using constants. For example, compare:
+
+```c++
+bool success = CalculateSomething ( interesting_value,
+                                    10,
+                                    false,
+                                    nullptr
+                                  );  // Bad -- What are these arguments??
+versus:
+
+```c++
+bool success = CalculateSomething ( interesting_value,
+                                    10,       // Default base value.
+                                    false,    // Not the first time we're calling this.
+                                    nullptr   // No callback.
+                                  );
+```
+
+Or alternatively, constants or self-describing variables:
+
+```c++
+const int DEFAULT_BASE_VALUE = 10;
+const bool FIRST_TIME_CALLING = false;
+Callback *null_callback = nullptr;
+bool success = CalculateSomething ( interesting_value,
+                                    DEFAULT_BASE_VALUE,
+                                    FIRST_TIME_CALLING,
+                                    null_callback
+                                  );
+```
 
 #### Don'ts ####
-[TODO]
+
+Note that you should never describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
+
+```c++
+//  Now go through the b array and make sure that if i occurs,
+//  the next element is i + 1.
+// ...
+//  Geez.  What a useless comment.
+```
 
 ### Punctuation, Spelling and Grammar ###
 
 Pay attention to punctuation, spelling, and grammar; it is easier to read well-written comments than badly written ones.
 
-* [TODO]
+* Comments should be as readable as narrative text, with proper capitalization and punctuation. In many cases, complete sentences are more readable than sentence fragments. Shorter comments, such as comments at the end of a line of code, can sometimes be less formal, but you should be consistent with your style.
+
+* Although it can be frustrating to have a code reviewer point out that you are using a comma when you should be using a semicolon, it is very important that source code maintain a high level of clarity and readability. Proper punctuation, spelling, and grammar help with that goal.
 
 ### TODO Comments ###
 
 Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect.
 
-* [TODO]
+* TODOs should include the string **TODO** in all caps, followed by the name, e-mail address, or other identifier of the person who can best provide context about the problem referenced by the **TODO**. A colon is optional. The main purpose is to have a consistent **TODO** format that can be searched to find the person who can provide more details upon request. A **TODO** is not a commitment that the person referenced will fix the problem. Thus when you create a **TODO**, it is almost always your name that is given.
+
+```c++
+// TODO (jeffrey.carp@gmail.com): Use a "*" here for concatenation operator.
+// TODO (Zeke): Change this to use relations.
+```
 
 ### Deprecation Comments ###
 
-Mark deprecated interface points with DEPRECATED comments.
+Mark deprecated interface points with **DEPRECATED** comments.
 
-* [TODO]
+* You can mark an interface as deprecated by writing a comment containing the word **DEPRECATED** in all caps. The comment should go before the declaration of the interface.
+
+* A deprecation comment must include simple, clear directions for people to fix their call-sites. You may implement a deprecated function as an **inline** function that calls the new interface point.
+
+* New code should not contain calls to deprecated interface points. Use the new interface point instead.
 
 ## Formatting ##
 
 ### Line Length ###
 
+Each line of text in your code should be, at most, 80 characters long.
+
+* Exception: if a comment line contains an example command or a literal URL longer than 80 characters, that line may be longer than 80 characters for ease of cut and paste.
+
+* Exception: an **#include** statement with a long path may exceed 80 columns. Try to avoid situations where this becomes necessary.
+
+* Exception: you needn't be concerned about header guards that exceed the maximum length.
+
 ### Non-ASCII Characters ###
+
+Non-ASCII characters should be rare, and must use UTF-8 formatting.
+
+* You shouldn't hard-code user-facing text in source, even English, so use of non-ASCII characters should be rare. However, in certain cases it is appropriate to include such words in your code. For example, if your code parses data files from foreign sources, it may be appropriate to hard-code the non-ASCII string(s) used in those data files as delimiters. More commonly, unit test code -- which does not need to be localized -- might contain non-ASCII strings. In such cases, you should use UTF-8, since that is an encoding understood by most tools able to handle more than just ASCII.
+
+* Hex encoding is also OK, and encouraged where it enhances readability -- for example, **"\xEF\xBB\xBF"**, or, even more simply, **u8"\uFEFF"**, is the Unicode zero-width no-break space character, which would be invisible if included in the source as straight UTF-8.
+
+* Use the **u8** prefix to guarantee that a string literal containing **\uXXXX** escape sequences is encoded as UTF-8. Do not use it for strings containing non-ASCII characters encoded as UTF-8, because that will produce incorrect output if the compiler does not interpret the source file as UTF-8.
+
+* You shouldn't use the C++11 **char16\_t** and **char32\_t** character types, since they're for non-UTF-8 text. For similar reasons you also shouldn't use **wchar\_t** -- unless you're writing code that interacts with the Windows API, which uses **wchar\_t** extensively.
 
 ### Spaces vs. Tabs ###
 
 Use only spaces, and indent 2 spaces at a time.
 
-* Do **not** use tabs in your code. You should set your editor to emit spaces when you hit the tab key.
+* Do **not** use tabs in your code. It is suggested that you set your editor to emit spaces when you hit the tab key.
 
 ### Function Declarations and Definitions ###
 
-[TODO]
+Return type on the same line as function name, parameters on the same line if they [fit](#Line length).
+
+Functions look like this:
+
+```c++
+ReturnType ClassName::function_name ( Type par_name1, Type par_name2 )
+{
+  // ...
+}
+```
+
+If you have too much text to fit on one line:
+
+```c++
+ReturnType ClassName::really_long_function_name (
+                                                  Type par_name1, Type par_name2,
+                                                  Type par_name3
+                                                )
+{
+  // ...
+}
+```
+
+or if you cannot fit even the first parameter:
+
+```c++
+ReturnType LongClassName::really_really_really_really_long_function_name
+(
+  Type par_name1,
+  Type par_name2,
+  Type par_name3
+)
+{
+  // ...
+}
+```
+
+Some points to note:
+
+* If you cannot fit the return type and the function name on a single line, break between them.
+
+* There is **always** a space between the function name and the open parenthesis.
+
+* There is *always** a space between the parentheses and the parameters.
+
+* The open curly brace is **never** at the end of the same line as the last parameter.
+> Only namespace declarations are allowed to break this rule.
+
+* The close curly brace is **always** on the last line by itself.
+
+* All parameters should be named, with identical names in the declaration and implementation.
+
+* All parameters are always aligned.
+
+* Default indentation is 2 spaces.
 
 ### Function Calls ###
 
-[TODO]
+On one line if it fits; otherwise, wrap arguments at the parenthesis.
+
+Function calls have the following format:
+
+```c++
+bool retval = do_something ( argument1, argument2, argument3 );
+```
+
+If the arguments do not all fit on one line, they should be broken up onto multiple lines, with each subsequent line aligned with the first argument.
+
+```c++
+bool retval = do_something  (
+                              a_very_very_very_very_long_argument1,
+                              argument2, argument3
+                            );
+```
+
+If the function has many arguments, consider having one per line if this makes the code more readable:
+
+```c++
+bool retval = do_something  (
+                              argument1,
+                              argument2,
+                              argument3,
+                              argument4
+                            );
+```
 
 ### Braced Initializer Lists ###
 
-[TODO]
+Format a braced list exactly like you would format a function call in its place.
+
+If the braced list follows a name (e.g. a type or variable name), format as if the {} were the parentheses of a function call with that name. If there is no name, assume a zero-length name.
+
+```c++
+// Examples of braced init list on a single line.
+return { foo, bar };
+
+function_call ( {foo, bar} );
+std::pair<int, int> p { foo, bar };
+
+// When you have to wrap.
+some_function (
+                { "assume a zero-length name before {"},
+                  some_other_function_parameter
+              );
+
+SomeType variable   {
+                      some, other, values,
+                      { "assume a zero-length name before {"},
+                      SomeOtherType
+                      {
+                        "Very long string requiring the surrounding breaks.",
+                        some, other values
+                      },
+                      SomeOtherType
+                      {
+                        "Slightly shorter string",
+                        some, other, values
+                      }
+                    };
+
+SomeType variable {
+                    "This is too long to fit all in one line"
+                  };
+
+MyType m =  {
+              superlongvariablename1,
+              superlongvariablename2,
+              { short, interior, list },
+              {
+                interiorwrappinglist,
+                interiorwrappinglist2
+              }
+            };
+```
 
 ### Conditionals ###
 
@@ -777,7 +1062,33 @@ Use only spaces, and indent 2 spaces at a time.
 
 ### Pointer and Reference Expressions ###
 
-[TODO]
+No spaces around period or arrow. Pointer operators do not have trailing spaces.
+
+The following are examples of correctly-formatted pointer and reference expressions:
+
+```c++
+x = *p;
+p = &x;
+x = r.y;
+x = r->y;
+```
+
+Note that:
+
+There are no spaces around the period or arrow when accessing a member.
+Pointer operators have no space after the **\*** or **\&**.
+
+When declaring a pointer variable or argument, you must place the asterisk adjacent to the type:
+
+```c++
+char * c;           // Bad - spaces on both sides of *
+const string & str; // Bad - spaces on both sides of &
+
+char* c;            // Good
+const string& str;  // Good
+```
+
+You should do this consistently within a single file, so, when modifying an existing file, use the style in that file.
 
 ### Boolean Expressions ###
 
@@ -785,7 +1096,20 @@ Use only spaces, and indent 2 spaces at a time.
 
 ### Return Values ###
 
-[TODO]
+Do not needlessly surround the return expression with parentheses.
+Use parentheses in **return expr;** only where you would use them in **x = expr;**.
+
+```c++
+return result;                    // Good -- No parentheses in the simple case.
+
+return  (
+          some_long_condition &&  // Good -- Parentheses ok to make a complex
+          another_condition       // expression more readable.
+        );
+
+return ( value );                 // Bad -- You wouldn't write var = (value);
+return ( result );                // Bad -- return is not a function!
+```
 
 ### Variable and Array Initialization ###
 
@@ -793,11 +1117,76 @@ Use only spaces, and indent 2 spaces at a time.
 
 ### Preprocessor Directives ###
 
-[TODO]
+The hash mark that starts a preprocessor directive should always be at the beginning of the line.
+
+Even when preprocessor directives are within the body of indented code, the directives should start at the beginning of the line.
+
+```c++
+// Bad -- indented directives
+if (lopsided_score)
+{
+  #if DISASTER_PENDING    // Bad -- The "#if" should be at beginning of line
+    DropEverything();
+  #endif                  // Bad -- Do not indent "#endif"
+  BackToNormal();
+}
+```
+
+```c++
+// Good - directives at beginning of line
+if (lopsided_score)
+{
+#if DISASTER_PENDING      // Good -- Starts at beginning of line
+  DropEverything();
+# if NOTIFY               // Bad -- Spaces after #
+  NotifyClient();
+# endif
+#endif
+  BackToNormal();
+}
+```
 
 ### Class Format ###
 
-[TODO]
+Sections in public, protected and private order, each indented two space.
+
+The basic format for a class declaration -- lacking the comments, see [Class Comments](#Class Comments) for a discussion of what comments are needed -- is:
+
+```c++
+class MyClass:
+                public InheritedClass
+{
+  public:             // two space indent
+    MyClass ( void ); // four space indent
+    explicit MyClass ( nom::int32 some_var );
+    ~MyClass ( void ) {}
+// Note the blank line here; also, getters should *always* be declared first
+    nom::int32 some_function ( void ) const;
+    nom::int32 some_other_function ( void ) const;
+// Note the blank line here; setters should *always* be declared last
+    void set_some_var ( nom::int32 some_var );
+    void set_some_other_var ( nom::int32 some_other_var );
+// Note the blank line here
+private:                                // two space indent
+  bool some_internal_function ( void ); // four space indent
+  nom::int32 some_var_;
+  nom::int32 some_other_var_;
+};
+```
+
+Things to note:
+
+* Any base class name should be on a new line, two tabs from the last position the colon (**:**)
+
+* The **public:**, **protected:**, and **private:** keywords should be indented two space.
+
+* Except for the first instance, these keywords should be preceded by a blank line. This rule is optional in small classes.
+
+* Do not leave a blank line after these keywords.
+
+* The **public** section should be first, followed by the **protected** and finally the **private** section.
+
+See [Declaration Order](#Declaration Order) for rules on ordering declarations within each of these sections.
 
 ### Constructor Initializer Lists ###
 
