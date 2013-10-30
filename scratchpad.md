@@ -31,8 +31,8 @@ Upon a successful build, you should have the library built as a Framework bundle
 
 Linux builds are broken at the moment.
 
-- [ ] Cross-platform considerations (think: Makefiles, OS bins & args, etc.)
-- [x] Cross-platform considerations (think: Makefiles, OS bins & args, etc.)
+-[ ] Cross-platform considerations (think: Makefiles, OS bins & args, etc.)
+-[x] Cross-platform considerations (think: Makefiles, OS bins & args, etc.)
 
 ~~Until I get around to writing the proper instructions, you may take a look at my
 .travis.yml build script in the project root of nomlib for hints!~~
