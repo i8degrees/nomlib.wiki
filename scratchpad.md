@@ -99,7 +99,7 @@ Removal is provided by executing **make uninstall** within your current build di
 
   - Software tools to ensure being in your system PATH
     * CMake -- **\<CMAKE_INSTALL_PATH\>\bin**
-    * Ruby -- **<RUBY_INSTALL_PATH\>\bin**
-    * Git -- **<GIT_INSTALL_PATH\>\bin**
+    * Ruby -- **\<RUBY_INSTALL_PATH\>\bin**
+    * Git -- **\<GIT_INSTALL_PATH\>\bin**
 
 If this is your first time installing the tools, you might be happy to know that the official installers can do this task for you automatically.
