@@ -59,7 +59,7 @@ cmake -D CMAKE_INSTALL_PREFIX=~/Library/Frameworks ..
 ```
 
   - Installation path: -D CMAKE_INSTALL_PREFIX=**\<DIRECTORY_PREFIX\>**
-    * Defaults to your current build directory
+    * Defaults to your current **build** directory
 
   - Documentation: -D DOCS=**\<BOOLEAN\>**
     * Defaults to **OFF**
@@ -97,7 +97,8 @@ Removal is provided by executing **make uninstall** within your current build di
 * See **third-party/README.md** for where to obtain pre-packaged libraries and how to install them.
 * [Ruby 1.9.3-p448](http://rubyinstaller.org/downloads/)
 
-  - Software tools to ensure being in your system PATH
+  - Required software tools in your system PATH
+    * MSVSCPP -- **\<MSVSCPP_INSTALL_PATH\>\bin**
     * CMake -- **\<CMAKE_INSTALL_PATH\>\bin**
     * Ruby -- **\<RUBY_INSTALL_PATH\>\bin**
     * Git -- **\<GIT_INSTALL_PATH\>\bin**
