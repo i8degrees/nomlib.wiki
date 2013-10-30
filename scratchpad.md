@@ -58,21 +58,21 @@ Build options are passed to cmake with the -D option. For example, to change the
 cmake -D CMAKE_INSTALL_PREFIX=~/Library/Frameworks ..
 ```
 
-  - Installation path: -D CMAKE_INSTALL_PREFIX=**<DIRECTORY_PREFIX\>**
+  - Installation path: -D CMAKE_INSTALL_PREFIX=**\<DIRECTORY_PREFIX\>**
     * Defaults to your current build directory
 
-  - Documentation: -D DOCS=**<BOOLEAN\>**
+  - Documentation: -D DOCS=**\<BOOLEAN\>**
     * Defaults to **OFF**
     * When built (**ON**), the resulting documentation will reside in a new directory named **docs**
 
-  - Examples: -D EXAMPLES=**<BOOLEAN\>**
+  - Examples: -D EXAMPLES=**\<BOOLEAN\>**
     * Defaults to **OFF**
     * When built (**ON**), the resulting binaries will reside in a new directory named **examples**
 
-  - Debugging: -D DEBUG=**<BOOLEAN\>** -D DEBUG_ASSERT=**<BOOLEAN\>** -D DEBUG_TRACE=**<BOOLEAN\>**
+  - Debugging: -D DEBUG=**\<BOOLEAN\>** -D DEBUG_ASSERT=**\<BOOLEAN\>** -D DEBUG_TRACE=**\<BOOLEAN\>**
     * Defaults to **OFF**
 
-  - Universal binary: -D UNIVERSAL=**<BOOLEAN\>**
+  - Universal binary: -D UNIVERSAL=**\<BOOLEAN\>**
     * Defaults to **OFF**
 
 Removal is provided by executing **make uninstall** within your current build directory.
