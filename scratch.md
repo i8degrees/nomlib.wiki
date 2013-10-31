@@ -1,12 +1,12 @@
 # Third-Party Dependencies #
 
-[nomlib's](http://github.com/i8degrees/nomlib/) third-party dependencies. Pre-packaged libraries are available for the OS X and Windows platforms and may be found listed as nomlib_**<PLATFORM\>-dependencies** at:
+[nomlib's](http://github.com/i8degrees/nomlib/) third-party dependencies. Pre-packaged libraries are available for the OS X and Windows platforms and may be found listed as nomlib_**\<PLATFORM\>-dependencies** at:
 
 * [nomlib's sourceforge.net project files](http://sourceforge.net/projects/nomlib/files/)
 
 ## Installation ##
 
-Download the package file for your platform and extract inside the root of your project folder for nomlib. You should now have several libraries populating third-party/**<EXTRACTED_PLATFORM\>**. No other dependency hell to ensure -- yay!
+Download the package file for your platform and extract inside the root of your project folder for nomlib. You should now have several libraries populating third-party/**\<EXTRACTED_PLATFORM\>**. No other dependency hell to ensure -- yay!
 
 ## Packaged Libraries ##
 
@@ -25,4 +25,4 @@ Both the 64-bit and 32-bit official development binaries versions of:
 
 ## Licensing ##
 
-Licensing files for each library can be found at the project root of your nomlib directory under LICENSE_*<LIBRARY_NAME\>*.
+Licensing files for each library can be found at the project root of your nomlib directory under LICENSE_*\<LIBRARY_NAME\>*.
