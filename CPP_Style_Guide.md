@@ -655,7 +655,7 @@ Start each file with the description of nomlib as per the [github description](h
 
   nomlib - C++11 cross-platform game engine
 
-Copyright (c) 2013, Jeffrey Carpenter <jeffrey.carp@gmail.com>
+Copyright (c) 2013, 2014 Jeffrey Carpenter <i8degrees@gmail.com>
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -869,7 +869,7 @@ Use TODO comments for code that is temporary, a short-term solution, or good-eno
 * TODOs should include the string **TODO** in all caps, followed by the name, e-mail address, or other identifier of the person who can best provide context about the problem referenced by the **TODO**. A colon is optional. The main purpose is to have a consistent **TODO** format that can be searched to find the person who can provide more details upon request. A **TODO** is not a commitment that the person referenced will fix the problem. Thus when you create a **TODO**, it is almost always your name that is given.
 
 ```c++
-// TODO (jeffrey.carp@gmail.com): Use a "*" here for concatenation operator.
+// TODO (i8degrees@gmail.com): Use a "*" here for concatenation operator.
 // TODO (Zeke): Change this to use relations.
 ```
 
