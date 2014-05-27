@@ -1,30 +1,40 @@
-```json
 {
   "Resources":
   [
     {
-      "name": "App Icon",
-      "type": "icon",
-      "path": "Resources/ttcards.icns"
+      "name": "VIII",
+      "path": "fonts/VIII.png",
+      "type": "BitmapFont"
     },
 
     {
-      "name": "Board",
-      "type": "image",
-      "path": "Resources/images/board.png"
+      "name": "VIII_small",
+      "path": "fonts/VIII_small.png",
+      "type": "BitmapFont"
     },
 
     {
-      "name": "Sprite Sheets",
-      "type": "json",
-      "path": "Resources/sprites.json"
+      "name": "LiberationSans",
+      "path": "fonts/LiberationSans-Regular.ttf",
+      "type": "TrueTypeFont"
     },
 
     {
-      "name": "Theme Track",
-      "type": "music",
-      "path": "Resources/audio/01_ShuffleOrBoogie.ogg"
+      "name": "Arial",
+      "path": "fonts/Arial.ttf",
+      "type": "TrueTypeFont"
+    },
+
+    {
+      "name": "TimesNewRoman",
+      "path": "fonts/TimesNewRoman.ttf",
+      "type": "TrueTypeFont"
+    },
+
+    {
+      "name": "LucidaGrande",
+      "path": "fonts/LucidaGrande.ttc",
+      "type": "TrueTypeFont"
     }
   ]
 }
-```
