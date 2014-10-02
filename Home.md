@@ -4,6 +4,9 @@ Welcome to the nomlib wiki!
 
 [Drawables_Example](https://github.com/i8degrees/nomlib/wiki/Drawables_Group)
 
+## File Formats
+* [Resource Search Paths](https://github.com/i8degrees/nomlib/wiki/)
+
 ## Contributing
 
 - Style Guides
