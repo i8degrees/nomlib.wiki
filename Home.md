@@ -7,6 +7,7 @@ Welcome to the nomlib wiki!
 ## File Formats
 
 * [Resources Configuration File](https://github.com/i8degrees/nomlib/wiki/Resources-Configuration-File)
+* [Proposed RGBA Colors Serialization](https://github.com/i8degrees/nomlib/wiki/Proposed-RGBA-Colors-(JSON-objects))
 
 ## Contributing
 
