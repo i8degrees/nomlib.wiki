@@ -30,7 +30,7 @@ run: nomlib_project
 
 An example of linking to nomlib from a CMake project:
 
-1. ```https://github.com/i8degrees/nomlib/blob/dev/Resources/CMake/nomlib-config.cmake```
-2. ```https://github.com/i8degrees/ttcards/blob/dev/CMakeLists.txt```
+1. [nomlib.git: nomlib-config.cmake](https://github.com/i8degrees/nomlib/blob/dev/Resources/CMake/nomlib-config.cmake)
+2. [ttcards.git: CMakeLists.txt](https://github.com/i8degrees/ttcards/blob/dev/CMakeLists.txt)
 
 **TODO:** Create a minimal CMake project example from the ttcards repository
