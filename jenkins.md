@@ -21,6 +21,10 @@ http://inasafe.org/en/developer-docs/jenkins_ci_windows_slave.html
 
 **NOTE:** These notes apply only to the **experimental** [feature/LinuxPort](https://github.com/i8degrees/nomlib/tree/feature/LinuxPort) branch.
 
+**See also:**
+* https://www.dropbox.com/home/libra/jenkins?preview=build_nomlib.sh
+* https://www.dropbox.com/home/libra/jenkins?preview=run_tests.sh
+
 ```console
 # nomlib build environment setup
 sudo apt-get install git clang cmake
