@@ -6,6 +6,8 @@ Welcome to the nomlib wiki!
 
 * [libra.local: CI Build Bot with Jenkins](https://github.com/i8degrees/nomlib/wiki/libra.local:-CI-Build-Bot-with-Jenkins)
 
+* [Linking to nomlib](https://github.com/i8degrees/nomlib/wiki/Linking-to-nomlib)
+
 ## File Formats
 
 * [Resources Configuration File](https://github.com/i8degrees/nomlib/wiki/Resources-Configuration-File)
