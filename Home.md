@@ -2,7 +2,7 @@ Welcome to the nomlib wiki!
 
 ## Examples
 
-* [Drawables_Example](https://github.com/i8degrees/nomlib/wiki/Drawables_Group)
+* <strikethrough>[Drawables_Example](https://github.com/i8degrees/nomlib/wiki/Drawables_Group)</strikethrough>
 
 * [libra.local: CI Build Bot with Jenkins](https://github.com/i8degrees/nomlib/wiki/libra.local:-CI-Build-Bot-with-Jenkins)
 
