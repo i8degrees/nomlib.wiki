@@ -27,3 +27,10 @@ run: nomlib_project
 	DYLD_FRAMEWORK_PATH=${NOMLIB_DEPS_PREFIX} ./${OUTPUT_BINARY}
 
 ```
+
+An example of linking to nomlib with CMake:
+
+1. ```https://github.com/i8degrees/nomlib/blob/dev/Resources/CMake/nomlib-config.cmake```
+2. ```https://github.com/i8degrees/ttcards/blob/dev/CMakeLists.txt```
+
+**TODO:** Create a minimal CMake project example from the ttcards repository
