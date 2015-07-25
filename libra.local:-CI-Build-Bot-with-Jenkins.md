@@ -1,4 +1,6 @@
-# Jenkins
+# CI Build Bot with Jenkins
+
+**NOTE:** libra.local
 
 - [ ] [reading pw from stdin](http://andre.frimberger.de/index.php/linux/reading-ssh-password-from-stdin-the-openssh-5-6p1-compatible-way/)
     * ...I'm **hoping** that this info might help us get around the problem of X11 + non-local access to the display
