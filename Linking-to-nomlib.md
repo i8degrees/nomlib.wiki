@@ -1,3 +1,4 @@
+Linking to nomlib from an application with a GNU/BSD Makefile:
 ```
 # Source engine dependencies tree
 NOMLIB_ROOT=${HOME}/Projects/nomlib.git/third-party/osx
