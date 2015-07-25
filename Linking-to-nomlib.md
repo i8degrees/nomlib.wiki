@@ -1,4 +1,4 @@
-Linking to nomlib from an application with a GNU/BSD Makefile:
+Linking to nomlib from an application from a GNU or BSD Makefile:
 ```
 # Source engine dependencies tree
 NOMLIB_ROOT=${HOME}/Projects/nomlib.git/third-party/osx
@@ -28,7 +28,7 @@ run: nomlib_project
 
 ```
 
-An example of linking to nomlib with CMake:
+An example of linking to nomlib from a CMake project:
 
 1. ```https://github.com/i8degrees/nomlib/blob/dev/Resources/CMake/nomlib-config.cmake```
 2. ```https://github.com/i8degrees/ttcards/blob/dev/CMakeLists.txt```
