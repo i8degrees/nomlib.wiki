@@ -10,6 +10,7 @@ Welcome to the nomlib wiki!
 
 ## File Formats
 
+* [TexturePacker JSON plugin](https://github.com/i8degrees/nomlib/wiki/TexturePacker)
 * [Resources Configuration File](https://github.com/i8degrees/nomlib/wiki/Resources-Configuration-File)
 * [Proposed RGBA Colors Serialization](https://github.com/i8degrees/nomlib/wiki/Proposed-RGBA-Colors-Serialization)
 
