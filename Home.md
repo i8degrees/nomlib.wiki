@@ -4,8 +4,6 @@ Welcome to the nomlib wiki!
 
 * [Drawables_Example](https://github.com/i8degrees/nomlib/wiki/Drawables_Group)
 
-* [libra.local: CI Build Bot with Jenkins](https://github.com/i8degrees/nomlib/wiki/libra.local:-CI-Build-Bot-with-Jenkins)
-
 * [Linking to nomlib](https://github.com/i8degrees/nomlib/wiki/Linking-to-nomlib)
 
 ## File Formats
@@ -19,3 +17,7 @@ Welcome to the nomlib wiki!
 - Style Guides
   * [C++ Style](https://github.com/i8degrees/nomlib/wiki/CPP_Style_Guide)
   * [Git Commit Messages](https://github.com/i8degrees/nomlib/wiki/git_commit_message_style_guide)
+
+## archived
+
+* [libra.local: CI Build Bot with Jenkins](https://github.com/i8degrees/nomlib/wiki/libra.local:-CI-Build-Bot-with-Jenkins)
