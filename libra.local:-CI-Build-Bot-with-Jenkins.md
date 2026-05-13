@@ -23,6 +23,10 @@ http://inasafe.org/en/developer-docs/jenkins_ci_windows_slave.html
 
 **NOTE:** These notes apply only to the **experimental** [feature/LinuxPort](https://github.com/i8degrees/nomlib/tree/feature/LinuxPort) branch.
 
+**DEPRECATED(JEFF):** The following shell scripts are no longer in use and have been replaced with an automation pipeline built on local Docker containers that we spin up as needed. See the [Docker templates][900] page.
+
+[900]: https://github.com/i8degrees/nomlib/wiki/CI:-Docker-templates 
+
 **See also:**
 * https://www.dropbox.com/home/libra/jenkins?preview=build_nomlib.sh
 * https://www.dropbox.com/home/libra/jenkins?preview=run_tests.sh
