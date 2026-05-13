@@ -1,5 +1,7 @@
 # CI Build Bot with Jenkins
 
+**DEPRECATED(JEFF):** The following information is old and is no longer relevant. This page will be removed in due time. See the [Docker templates][900] page.
+
 **Hostname:** libra.local
 
 - [ ] [reading pw from stdin](http://andre.frimberger.de/index.php/linux/reading-ssh-password-from-stdin-the-openssh-5-6p1-compatible-way/)
@@ -24,8 +26,6 @@ http://inasafe.org/en/developer-docs/jenkins_ci_windows_slave.html
 **NOTE:** These notes apply only to the **experimental** [feature/LinuxPort](https://github.com/i8degrees/nomlib/tree/feature/LinuxPort) branch.
 
 **DEPRECATED(JEFF):** The following shell scripts are no longer in use and have been replaced with an automation pipeline built on local Docker containers that we spin up as needed. See the [Docker templates][900] page.
-
-[900]: https://github.com/i8degrees/nomlib/wiki/CI:-Docker-templates 
 
 **See also:**
 * https://www.dropbox.com/home/libra/jenkins?preview=build_nomlib.sh
@@ -94,3 +94,6 @@ bin/gen_ref_images.sh
 cd build
 make test
 ```
+
+[900]: https://github.com/i8degrees/nomlib/wiki/CI:-Docker-templates 
+
