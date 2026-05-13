@@ -18,6 +18,6 @@ Welcome to the nomlib wiki!
   * [C++ Style](https://github.com/i8degrees/nomlib/wiki/CPP_Style_Guide)
   * [Git Commit Messages](https://github.com/i8degrees/nomlib/wiki/git_commit_message_style_guide)
 
-## archived
+## Archived
 
 * [libra.local: CI Build Bot with Jenkins](https://github.com/i8degrees/nomlib/wiki/libra.local:-CI-Build-Bot-with-Jenkins)
