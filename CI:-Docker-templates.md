@@ -20,6 +20,7 @@ docker context ls
 docker build templates/sdl2 -t sdl2:0.13.1
 docker build templates/sdl2_image -t sdl2_image:0.13.1
 docker build templates/sdl2_ttf -t sdl2_ttf:0.13.1
+docker build templates/librocket -t librocket:0.13.1
 docker build templates/docs -t nomlib-docs:0.13.1
 docker build templates/nomlib -t nomlib:0.13.1
 ```
