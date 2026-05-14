@@ -5,6 +5,15 @@
 
 ## administrative
 
+### remote instances
+
+```shell
+docker context use rootless # local instance
+docker context use ssh # dockerd daemon via SSH protocol
+docker context use tls # dockerd daemon via TLS `:2376`
+docker context ls
+```
+
 ### building
 
 ```shell
