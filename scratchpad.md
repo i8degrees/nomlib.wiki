@@ -4,8 +4,9 @@
 
 ### docker images
 
-i8degrees/nomlib-builder:0.13.1-amd64
-i8degrees/nomlib-builder:0.13.1-amd64-libs
+- i8degrees/nomlib-builder:0.13.1-amd64
+
+- i8degrees/nomlib-builder:0.13.1-amd64-libs
 
 [nomlib-builder](https://github.com/i8degrees/nomlib-builder.git)
 
