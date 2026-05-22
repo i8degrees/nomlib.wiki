@@ -6,6 +6,7 @@ See git branch `feature/clang-cl`
 
 ### WinFile.cpp
 
+```cpp
 SHFOLDERAPI SHGetFolderPathA(
   [in]  HWND   hwnd,
   [in]  int    csidl,
@@ -20,7 +21,9 @@ HRESULT SHGetKnownFolderPath(
   [in, optional] HANDLE           hToken,
   [out]          PWSTR            *ppszPath
 );
+```
 
+```shell
 // %USERPROFILE%\Documents
 REFKNOWNFOLDERID = FOLDERID_Documents
 // %LOCALAPPDATA% (%USERPROFILE%\AppData\Local)
@@ -29,3 +32,5 @@ REFKNOWNFOLDERID = FOLDERID_LocalAppData
 REFKNOWNFOLDERID = FOLDERID_Profile
 // %WINDIR%
 REFKNOWNFOLDERID = FOLDERID_Windows
+```
+
