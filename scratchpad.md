@@ -31,3 +31,16 @@
 ### linux
 
 `cmake -S $(pwd) -B $(pwd)/build --preset build-debug-clang-linux`
+
+## TODO
+
+- [ ] add the following text to [#24][0]
+
+I have since discovered another detail that needs cleanup.
+
+- `nomlib-system` - this is the library target that contains the compilation files for UnixFile, WinFile, etc. i.e.: `src/system/` and `include/nomlib/system`.
+
+- `nomlib-file` - existing library target where the file impl and headers need to be relocated to. See `src/file/CMakeLists.txt`
+
+[0]: https://github.com/i8degrees/nomlib/issues/24
+
