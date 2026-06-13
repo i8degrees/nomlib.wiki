@@ -86,5 +86,7 @@ I have since discovered another detail that needs cleanup.
 
 - `nomlib-file` - existing library target where the file impl and headers need to be relocated to. See `src/file/CMakeLists.txt`
 
+See also: feature/split-unix-darwin-file-impl
+
 [0]: https://github.com/i8degrees/nomlib/issues/24
 
