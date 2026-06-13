@@ -88,6 +88,3 @@ I have since discovered another detail that needs cleanup.
 
 [0]: https://github.com/i8degrees/nomlib/issues/24
 
-## feature/split-unix-darwin-file-impl
-
-
