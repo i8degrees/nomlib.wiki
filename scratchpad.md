@@ -76,17 +76,3 @@ SDL2_TTF_LIBRARY:FILEPATH=/usr/local/osxcross/target/macports/pkgs/opt/local/lib
 
 MacOSX11.1.sdk
 
-## TODO
-
-- [ ] add the following text to [#24][0]
-
-I have since discovered another detail that needs cleanup.
-
-- `nomlib-system` - this is the library target that contains the compilation files for UnixFile, WinFile, etc. i.e.: `src/system/` and `include/nomlib/system`.
-
-- `nomlib-file` - existing library target where the file impl and headers need to be relocated to. See `src/file/CMakeLists.txt`
-
-See also: feature/split-unix-darwin-file-impl
-
-[0]: https://github.com/i8degrees/nomlib/issues/24
-
