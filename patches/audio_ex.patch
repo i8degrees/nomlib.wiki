@@ -1,0 +1,39 @@
+diff --git i/examples/CMakeLists.txt w/examples/CMakeLists.txt
+index 1c88fc05..8052d6f6 100644
+--- i/examples/CMakeLists.txt
++++ w/examples/CMakeLists.txt
+@@ -78,15 +78,25 @@ endif( SDL2_FOUND )
+ 
+ # nomlib-audio external deps
+ if ( NOM_BUILD_AUDIO_UNIT )
+-  # nomlib-audio external deps; OpenAL-Soft or Apple's OpenAL
+-  find_package( OpenAL REQUIRED )
+-  if( OPENAL_FOUND )
+-    include_directories( ${OPENAL_INCLUDE_DIR} )
+-    message ( STATUS "Found OpenAL headers: ${OPENAL_INCLUDE_DIR}." )
+-  else ( NOT OPENAL_FOUND )
+-    message ( FATAL_ERROR "Missing OpenAL headers at ${OPENAL_INCLUDE_DIR}." )
+-  endif ( OPENAL_FOUND )
+-endif()
++  set(NOM_USE_OPENAL FALSE)
++  set(NOM_USE_OPENAL_SOFT TRUE)
++
++  if(NOM_USE_OPENAL_SOFT)
++    find_package(OpenAL REQUIRED)
++    if(OPENAL_FOUND)
++      #set(OPENAL_INCLUDE_DIR APPEND "${NOMLIB_DEPS_PREFIX}/third-party/linux/openal/include")
++      include_directories(${OPENAL_INCLUDE_DIR})
++    else(NOT OPENAL_FOUND)
++      set(OPENAL_INCLUDE_DIR APPEND "${NOMLIB_DEPS_PREFIX}/third-party/linux/openal/include")
++      set(OPENAL_INCLUDE_DIR APPEND "/usr/include/AL")
++    endif()
++
++    include_directories(${OPENAL_INCLUDE_DIR})
++  endif(NOM_USE_OPENAL_SOFT)
++
++elseif ( NOT NOM_BUILD_AUDIO_UNIT )
++  find_package(OpenAL OPTIONAL)
++endif ( NOM_BUILD_AUDIO_UNIT )
+ 
+ # nomlib-gui external deps
+ find_package( LibRocket REQUIRED )
