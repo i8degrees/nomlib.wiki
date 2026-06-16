@@ -76,3 +76,11 @@ SDL2_TTF_LIBRARY:FILEPATH=/usr/local/osxcross/target/macports/pkgs/opt/local/lib
 
 MacOSX11.1.sdk
 
+```shell
+NOMLIB_DEPS_DIR=$2 # script arg
+# "$HOME/Projects/nomlib.git/third-party/vcpkg_vendor.zip"
+BUILD_DIR=$1 # script arg
+# ~/Projects/nomlib.git/build/debug/
+mkdir $BUILD_DIR && cd $BUILD_DIR
+bsdtar -xf ~/Projects/nomlib.git/third-party/vcpkg_vendor.zip --strip-components 1
+```
