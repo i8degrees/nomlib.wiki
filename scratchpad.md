@@ -84,3 +84,10 @@ BUILD_DIR=$1 # script arg
 mkdir $BUILD_DIR && cd $BUILD_DIR
 bsdtar -xf ~/Projects/nomlib.git/third-party/vcpkg_vendor.zip --strip-components 1
 ```
+
+
+VCPKG_ROOT=/home/jeff/.local/share/vcpkg
+VCPKG_OVERLAY_PORTS=$VCPKG_ROOT/ports/librocket
+VCPKG_TARGET_TRIPLET=x64-linux
+CMAKE_TOOLCHAIN_FILE=/home/jeff/.local/share/vcpkg/scripts/buildsystems/vcpkg.cmake
+
