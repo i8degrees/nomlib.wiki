@@ -103,3 +103,48 @@ CMAKE_TOOLCHAIN_FILE=/home/jeff/.local/share/vcpkg/scripts/buildsystems/vcpkg.cm
 
 - [ ] investigate why libRocket is returning `custom` for its version
 
+- [ ] file bug for renderfont example, the given file path should be transformed into an absolute path, or we should append the current working directory to the path that is given;
+  * add `cwd.currentPath()` to file path
+
+- [ ] file bug for resolving ImageDiffTest errors due to resources path; add `+ "tests" + p.native()`
+  * `const std::string RESOURCES_PATH =  cwd.currentPath() + p.native() + "Resources"
+                                    + p.native() + "tests" + p.native() + "ImageDiffTest" + p.native();`
+
+- [ ] We must rethink `nom::init()` with the automatic current working directory path being set is what produces errors like the above and also
+seen in `nom_font` exe and likely others
+  * The existing implementation is correct for when the executable is
+executed from within an isolated bundle, i.e.: MacOSX application or framework, or AppImage / Flatpak, but otherwise breaks for when the exe
+is operating within a global filesystem space such as when running from a terminal
+
+cmake -S . --preset release-static
+cmake -S . --preset release-dynamic
+
+cmake --build build/release-static --target all
+cmake --build build/release-dynamic --target all
+
+cmake --install build/release-static \
+    --component Runtime --component Development --component Documentation \
+    --component Core
+
+cmake --install build/release-dynamic \
+    --component Runtime --component Development --component Documentation \
+    --component Core
+
+- [ ] move unused cmake modules at `cmake/modules/` to `Resources/CMake`
+or so
+- [ ] remove `cmake/toolchains/vcpkg.cmake`
+- [ ] add `init_nom_cmdline_args` function using TCLAP (privately)
+
+- [ ] add example with three cmdline args -- input & output filename and
+rescale algo (`hqx` or `scale2x`) -- for rescaling an image
+
+- [ ] pull latest `gamecontrollerdb.txt` from [db][sdl-gamecontroller-db]
+in a `FetchContent` call inside `vendor/CMakeLists.txt` and add it to
+`Resources/SharedSupport` for redistribution
+- [ ] add [license][sdl-gamecontroller-db-license] to `licenses`
+
+[sdl-gamecontroller-db]: https://github.com/mdqinc/SDL_GameControllerDB
+[sdl-gamecontroller-db-license]: https://github.com/mdqinc/SDL_GameControllerDB/blob/master/LICENSE
+
+- [ ] `wiki.git/patches/microtar.cmake`
+- [ ] `wiki.git/patches/CPackConfig.cmake`
