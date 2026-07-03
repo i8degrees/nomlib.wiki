@@ -138,13 +138,27 @@ or so
 - [ ] add example with three cmdline args -- input & output filename and
 rescale algo (`hqx` or `scale2x`) -- for rescaling an image
 
-- [ ] pull latest `gamecontrollerdb.txt` from [db][sdl-gamecontroller-db]
+- [x] pull latest `gamecontrollerdb.txt` from [db][sdl-gamecontroller-db]
 in a `FetchContent` call inside `vendor/CMakeLists.txt` and add it to
 `Resources/SharedSupport` for redistribution
-- [ ] add [license][sdl-gamecontroller-db-license] to `licenses`
+- [x] add [license][sdl-gamecontroller-db-license] to `licenses`
 
 [sdl-gamecontroller-db]: https://github.com/mdqinc/SDL_GameControllerDB
 [sdl-gamecontroller-db-license]: https://github.com/mdqinc/SDL_GameControllerDB/blob/master/LICENSE
 
 - [ ] `wiki.git/patches/microtar.cmake`
 - [ ] `wiki.git/patches/CPackConfig.cmake`
+
+- [ ] see if this accomplishes what we want!
+# Automatically copy dependencies into the install target
+# directory for executables. Requires CMake 3.14
+`X_VCPKG_APPLOCAL_DEPS_INSTALL=ON`
+
+- [ ] ~~macosx~~
+~~`VCPKG_PREFER_SYSTEM_LIBS=ON`~~
+
+- [ ] we need to update our libRocket v1.3.0.1 fork by creating a patch that
+removes the `i386` arch out of `OSX_ARCHITECTURES` in `Build/CMakeLists.txt`;
+we fail to build nomlib on our MacOSX buildbox when building libRocket as
+a dynamic shared library with the `debug-dynamic-osx` cmake preset
+
