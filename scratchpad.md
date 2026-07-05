@@ -157,8 +157,41 @@ in a `FetchContent` call inside `vendor/CMakeLists.txt` and add it to
 - [ ] ~~macosx~~
 ~~`VCPKG_PREFER_SYSTEM_LIBS=ON`~~
 
-- [ ] we need to update our libRocket v1.3.0.1 fork by creating a patch that
+- [x] we need to update our libRocket v1.3.0.1 fork by creating a patch that
 removes the `i386` arch out of `OSX_ARCHITECTURES` in `Build/CMakeLists.txt`;
 we fail to build nomlib on our MacOSX buildbox when building libRocket as
 a dynamic shared library with the `debug-dynamic-osx` cmake preset
+
+- [ ] ~~as part of the `BUILD_DOCS` option, we should consider adding adding the
+documentation files of (at minimum) `tclap`~~
+
+- [ ] file a bug report on our JSON serialization and de-serialization classes
+missing several top-level fields of `vcpkg.json` that can be seen in both the
+parsing output and when we save the output to a file -- `testme.json` --
+as of this writing
+
+- [ ] append to the end of existing git sha `35f888a` --
+
+Thanks to our `nom_jsonpp` example, we caught a bug in the serialization of
+an array value within an object when trying to parse the `inventory.json` test
+file at `Resources/tests/serializers/json/inventory.json`.
+
+```shell
+build/debug-dyn/bin/nom_jsonpp build/debug-dyn/bin/inventory.json
+ERROR: Could not serialize values; an array cannot exist within another array.
+INFO: Stubbed function bool nom::JsonCppSerializer::write_object(const Value &, Json::Value &) const was called
+ERROR: Could not serialize values; invalid object?
+ERROR: Could not serialize the source object.
+```
+
+- [ ] investigate why we do not see the unused param / function warnings on
+Linux whereas we do on MacOSX -- I believe that we must have the wrong
+CXX flag applied for this, or that some flag(s) are applied only under
+MacOSX?
+
+- [ ] consider adding the detected OS stamp for the platform when using the
+visual unit testing framework -- we could do this as a comment, or better yet,
+introduce a new field named `os_stamp` or such with an option for modifying it
+by the end-user
+
 
