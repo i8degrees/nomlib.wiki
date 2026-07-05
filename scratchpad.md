@@ -170,7 +170,7 @@ missing several top-level fields of `vcpkg.json` that can be seen in both the
 parsing output and when we save the output to a file -- `testme.json` --
 as of this writing
 
-- [ ] append to the end of existing git sha `35f888a` --
+- [x] append to the end of existing git sha `35f888a` --
 
 Thanks to our `nom_jsonpp` example, we caught a bug in the serialization of
 an array value within an object when trying to parse the `inventory.json` test
