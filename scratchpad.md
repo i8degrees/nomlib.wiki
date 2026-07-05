@@ -194,4 +194,5 @@ visual unit testing framework -- we could do this as a comment, or better yet,
 introduce a new field named `os_stamp` or such with an option for modifying it
 by the end-user
 
-
+- [ ] update our library targets back to using the full semantic version
+for the `VERSION` target property
