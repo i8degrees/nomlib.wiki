@@ -184,6 +184,8 @@ ERROR: Could not serialize values; invalid object?
 ERROR: Could not serialize the source object.
 ```
 
+- [ ] `patches/JsonCppSerializer.patch`
+
 - [ ] investigate why we do not see the unused param / function warnings on
 Linux whereas we do on MacOSX -- I believe that we must have the wrong
 CXX flag applied for this, or that some flag(s) are applied only under
@@ -199,3 +201,4 @@ for the `VERSION` target property
 
 - [ ] update our unit test library targets back to using the full semantic version
 for the `VERSION` target property
+
