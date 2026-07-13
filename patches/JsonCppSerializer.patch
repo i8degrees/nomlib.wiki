@@ -1,0 +1,63 @@
+diff --git i/src/serializers/JsonCppDeserializer.cpp w/src/serializers/JsonCppDeserializer.cpp
+index bed5f875..249cd0cf 100644
+--- i/src/serializers/JsonCppDeserializer.cpp
++++ w/src/serializers/JsonCppDeserializer.cpp
+@@ -131,7 +131,27 @@ bool JsonCppDeserializer::read( const Json::Value& source, Value& dest ) const
+   // our nom::Value object.
+   for( auto idx = 0; idx != source.size(); ++idx )
+   {
+-    if( source.isArray() )
++    // top-level object, i.e.: { "key1": ... }
++    if( source.isObject() )
++    {
++      std::vector<std::string> object_members = source.getMemberNames();
++
++      for( auto pos = 0; pos != object_members.size(); ++pos )
++      {
++        std::string key = object_members[pos];
++
++        // NOM_DUMP( key );
++        // NOM_DUMP( value[idx][key] );
++
++        if( this->read_object( source[key], objects[key] ) == false )
++        {
++          NOM_LOG_ERR( NOM, "Could not un-serialize values; invalid key inside object?" );
++          return false;
++        }
++      }
++    }
++    // top-level array, i.e.: `[]`
++    else if( source.isArray() )
+     {
+       object.clear();
+ 
+diff --git i/tests/src/serializers/JsonCppDeserializerTest.cpp w/tests/src/serializers/JsonCppDeserializerTest.cpp
+index 7f426001..1c191850 100644
+--- i/tests/src/serializers/JsonCppDeserializerTest.cpp
++++ w/tests/src/serializers/JsonCppDeserializerTest.cpp
+@@ -158,7 +158,7 @@ TEST_F( JsonCppDeserializerTest, DeserializeArrayValues_ArrayValues )
+   EXPECT_EQ( false, o[0]["arr"][4].get_bool() );
+ }
+ 
+-TEST_F( JsonCppDeserializerTest, DeserializeArrayValues_SimpleObjectValues )
++TEST_F( JsonCppDeserializerTest, DeserializeArrayValues_SimpleArrayObjectValues )
+ {
+   Value o = expected_in( "[{\"id\":5,\"level\":4,\"name\":\"Diablos\",\"owner\":false}]\n" );
+ 
+@@ -170,6 +170,16 @@ TEST_F( JsonCppDeserializerTest, DeserializeArrayValues_SimpleObjectValues )
+   EXPECT_EQ( false, o[0]["owner"].get_bool() );
+ }
+ 
++// Anonymous object test
++TEST_F(JsonCppDeserializerTest, DeserializeArrayValues_SimpleObjectValue)
++{
++  Value o = expected_in("{\"id\":5}\n");
++
++  EXPECT_EQ( false, o.array_type() );
++  EXPECT_EQ( true, o.object_type() );
++  EXPECT_EQ( 5, o["id"].get_int() );
++}
++
+ TEST_F( JsonCppDeserializerTest, DeserializeObjectValues_NullValue )
+ {
+   Value o = expected_in( "{\"obj\":{\"key\":null}}\n" );
