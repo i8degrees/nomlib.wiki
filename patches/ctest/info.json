@@ -1,0 +1,18 @@
+{
+  "batch" :
+  {
+    "host": "Linux chronos.home.arpa 6.18.32-1-MANJARO #1 SMP PREEMPT_DYNAMIC Sun, 17 May 2026 20:29:55 +0000 x86_64 GNU/Linux",
+    "comment" : "",
+    "images" : [ "TopToBottomLinearFill_0.png" ],
+    "resolution" :
+    {
+      "height" : 480,
+      "width" : 640
+    },
+    "test_name" : [ "TopToBottomLinearFill_0" ],
+    "test_set" : "GradientTest",
+    "timestamp" : "2014-11-11_08-45-04",
+    "version" : "18ecdc4",
+    "url": "<pointer to git sha"
+  }
+}
