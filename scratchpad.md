@@ -199,7 +199,7 @@ by the end-user
 - [x] update our library targets back to using the full semantic version
 for the `VERSION` target property
 
-- [ ] update our unit test library targets back to using the full semantic version
+- [x] update our unit test library targets back to using the full semantic version
 for the `VERSION` target property
 
 - [ ] relocate library targets from `tests/CMakeLists.txt` to `src`
