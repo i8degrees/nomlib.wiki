@@ -206,3 +206,5 @@ for the `VERSION` target property
     * `tests/include` -> `include/nomlib/tests`
     * `tests/src/*` -> `tests`
     * `Resources/tests` -> `tests/Resources`
+
+- [ ] integrate `.clang-tidy` and `.clang-format`
