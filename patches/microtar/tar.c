@@ -28,11 +28,11 @@ int main(int argc, char* argv[]) {
   }
 
   if(argc > 3) {
-    printf("%d\n", argv[3]);
+    printf("%s\n", argv[3]);
     find_file_len = argv[3];
   }
 
-  printf("INFO: Reading %d bytes in %s from %s.\n", find_file_len, find_file, file);
+  //printf("INFO: Reading %d bytes in %s from %s.\n", find_file_len, find_file, file);
 
   mtar_open(&tar, file, "r");
 

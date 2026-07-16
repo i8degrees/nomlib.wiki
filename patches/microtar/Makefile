@@ -16,3 +16,5 @@ build: tar.c
 clean: tar
 	rm -f tar
 
+distcc:
+	DISTCC_VERBOSE=1 ccache /usr/lib/distcc/bin/clang -std=c99 -I src -c tar.c src/microtar.c 
