@@ -1,0 +1,114 @@
+diff --git c/include/nomlib/system/init.hpp i/include/nomlib/system/init.hpp
+index 40247743..5d767acd 100644
+--- c/include/nomlib/system/init.hpp
++++ i/include/nomlib/system/init.hpp
+@@ -74,14 +74,15 @@ class NOM_EXPORT SystemColors
+ /// \brief An enumeration of initialization options for explicitly specifying
+ /// which subsystems to start upon a call to nom::init or
+ /// nom::init_third_party(flags).
+-enum InitHints
++enum InitHints : nom::uint32
+ {
+   SDL2 = 0x1,
+   SDL2_IMAGE = 0x2,
+   SDL2_TTF = 0x4,
+-
++  CHDIR = 0x10,
++  INIT_ALL = 0x12,
+   /// \brief Initialize all third-party libraries: SDL2_IMAGE, SDL2, SDL2_TTF
+-  DefaultInit = 0
++  DefaultInit = 0x0
+ };
+ 
+ /// \brief Initialize third party libraries.
+@@ -108,6 +109,8 @@ NOM_EXPORT bool init_third_party( uint32 flags );
+ ///
+ /// \todo Rename to nom_init.
+ NOM_EXPORT bool init( int argc, char* argv[] );
++/// Alternative init constructor 
++NOM_EXPORT bool init(int argc, char* argv[], InitHints flags);
+ 
+ /// \brief Shutdown the engine.
+ ///
+@@ -124,6 +127,7 @@ NOM_EXPORT bool init( int argc, char* argv[] );
+ ///
+ /// \todo Rename to nom_quit.
+ NOM_EXPORT void quit( void );
++NOM_EXPORT void quit(enum InitHints flags);
+ 
+ } // namespace nom
+ 
+diff --git c/src/system/init.cpp i/src/system/init.cpp
+index 063f7608..eacd4049 100644
+--- c/src/system/init.cpp
++++ i/src/system/init.cpp
+@@ -161,6 +161,31 @@ bool init_third_party( uint32 flags )
+   return true;
+ }
+ 
++bool init(int argc, char* argv[], InitHints flags) {
++  nom::File dir;
++  std::string pwd = "\0";
++
++  // Note that this will always be a POSIX path -- Unix path delimiters -- even
++  // on Windows
++  pwd = dir.path(argv[0]);
++
++  if(pwd.length() < 1) {
++    NOM_LOG_ERR( NOM, "Could not get program's executable working path (pwd is NULL)." );
++  }
++
++  if(flags & InitHints::CHDIR) {
++    if(dir.set_path(pwd) == false) {
++      NOM_LOG_ERR( NOM, "Could not set working directory path to: " + pwd);
++    }
++  }
++  // if(flags & Init:Flags::INIT_ALL) {}
++  if(init_third_party(0) == false) {
++    NOM_LOG_ERR( NOM, "Could not initialize third party libraries." );
++    return false;
++  }
++
++}
++
+ bool init ( int argc, char* argv[] )
+ {
+   NOM_LOG_TRACE( NOM_LOG_CATEGORY_TRACE_SYSTEM );
+@@ -178,12 +203,6 @@ bool init ( int argc, char* argv[] )
+     return false;
+   }
+ 
+-  if( dir.set_path ( pwd ) == false )
+-  {
+-    NOM_LOG_ERR( NOM, "Could not set working directory path to: " + pwd );
+-    return false;
+-  }
+-
+   if( init_third_party( 0 ) == false )
+   {
+     NOM_LOG_ERR( NOM, "Could not initialize third party libraries." );
+@@ -206,4 +225,24 @@ void quit( void )
+   NOM_LOG_DEBUG( NOM_LOG_CATEGORY_MEMORY_TOTALS, "Total memory deallocation (in bytes): ", IObject::total_dealloc_bytes );
+ }
+ 
++void quit(InitHints flags) {
++  NOM_LOG_TRACE( NOM_LOG_CATEGORY_TRACE_SYSTEM );
++  /*
++  if(flags & VIDEO) {}
++  if(flags & CHDIR) {}
++  if(flags & AUDIO) {}
++  if(flags & SYSTEM) {}
++  if(flags & AUDIO) {}
++  if(flags & ACTIONS) {}
++  */
++  NOM_LOG_DEBUG( NOM_LOG_CATEGORY_MEMORY_TOTALS, "Total memory allocation (in bytes): ", IObject::total_alloc_bytes );
++  NOM_LOG_DEBUG( NOM_LOG_CATEGORY_MEMORY_TOTALS, "Total memory deallocation (in bytes): ", IObject::total_dealloc_bytes );
++
++  // libRocket_shutdown();
++  // TTF_Quit();
++  // IMG_Quit();
++  // SDL_Quit();
++}
++
++
+ } // namespace nom
