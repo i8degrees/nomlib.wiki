@@ -208,3 +208,31 @@ for the `VERSION` target property
     * `Resources/tests` -> `tests/Resources`
 
 - [ ] integrate `.clang-tidy` and `.clang-format`
+
+## xcodebuild cflags
+
+
+```shell
+fmessage-length\=135 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fcolor-diagnostics -std\=c++11 -stdlib\=libc++ -Wno-trigraphs -fpascal-strings -O0 -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wno-newline-eof -Wno-c++11-extensions -Wno-implicit-fallthrough -DCMAKE_INTDIR\=\"Debug\" -Dnomlib_audio_EXPORTS -isysroot /Volumes/Developer/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX13.1.sdk -fasm-blocks -fstrict-aliasing -Wdeprecated-declarations -Winvalid-offsetof -g -Wno-sign-conversion -Wno-infinite-recursion -Wno-move -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-range-loop-analysis -Wno-semicolon-before-method-body
+```
+
+## macosx xcode gen
+
+[macosx] building nomlib examples (and probably tests) are broken when using
+xcode generator due to missing dependencies, i.e.: libSDL2-image late into
+the build cycle (post build copy phase). I believe that if we were to NOT
+copy the dependencies that are shown in `examples/<nom_app_ex>/CMakeLists.txt`
+when the Xcode generator is detected.
+
+additionally, the code signing build phase appears to be failing, perhaps due
+to a lack of explicit setting like we do in the library targets (see
+framework properties setup)
+
+once we finish the packaging scripts (cmake) for Darwin, most of these issues
+are expected to be resolved, or at least resolvable.
+
+[macosx] building nomlib's tests are broken when using the Xcode generator
+due to an unknown mixup with googletest's static archive lib being filed
+as `libgtestd.a` whereas it should be `libgtest.a` - without the debug lib
+suffix.
+
