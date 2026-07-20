@@ -236,3 +236,4 @@ due to an unknown mixup with googletest's static archive lib being filed
 as `libgtestd.a` whereas it should be `libgtest.a` - without the debug lib
 suffix.
 
+waypipe --video hwenc --compress zstd ssh jeff@scorpio.home.arpa env SDL_VIDEODRIVER=wayland /home/jeff/Projects/nomlib.git/build/debug/bin/nom_GameOfLife
