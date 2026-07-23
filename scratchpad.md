@@ -236,4 +236,9 @@ due to an unknown mixup with googletest's static archive lib being filed
 as `libgtestd.a` whereas it should be `libgtest.a` - without the debug lib
 suffix.
 
-waypipe --video hwenc --compress zstd ssh jeff@scorpio.home.arpa env SDL_VIDEODRIVER=wayland /home/jeff/Projects/nomlib.git/build/debug/bin/nom_GameOfLife
+- [x] waypipe --video hwenc --compress zstd ssh jeff@scorpio.home.arpa env SDL_VIDEODRIVER=wayland /home/jeff/Projects/nomlib.git/build/debug/bin/nom_GameOfLife
+
+- [x] confirmation that nomlib can be compiled with `g++ (GCC) 15.2.1 20260209`
+(on Manjaro KDE Linux)
+    * `cmake -S . --preset debug-dynamic -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=g++`
+
