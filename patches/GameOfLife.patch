@@ -1,27 +1,3 @@
-diff --git c/Resources/GameOfLife/assets/font/Comfortaa-Regular.ttf i/Resources/GameOfLife/assets/font/Comfortaa-Regular.ttf
-new file mode 100755
-index 00000000..d2a58e22
-Binary files /dev/null and i/Resources/GameOfLife/assets/font/Comfortaa-Regular.ttf differ
-diff --git c/Resources/GameOfLife/assets/icn/creep.icns i/Resources/GameOfLife/assets/icn/creep.icns
-new file mode 100644
-index 00000000..4f391239
-Binary files /dev/null and i/Resources/GameOfLife/assets/icn/creep.icns differ
-diff --git c/Resources/GameOfLife/assets/img/bgdark.png i/Resources/GameOfLife/assets/img/bgdark.png
-new file mode 100644
-index 00000000..323ff057
-Binary files /dev/null and i/Resources/GameOfLife/assets/img/bgdark.png differ
-diff --git c/Resources/GameOfLife/assets/img/bglight.png i/Resources/GameOfLife/assets/img/bglight.png
-new file mode 100644
-index 00000000..97f511b9
-Binary files /dev/null and i/Resources/GameOfLife/assets/img/bglight.png differ
-diff --git c/Resources/GameOfLife/assets/img/pink.png i/Resources/GameOfLife/assets/img/pink.png
-new file mode 100644
-index 00000000..979bfb55
-Binary files /dev/null and i/Resources/GameOfLife/assets/img/pink.png differ
-diff --git c/Resources/GameOfLife/icon.png i/Resources/GameOfLife/icon.png
-new file mode 100644
-index 00000000..4f391239
-Binary files /dev/null and i/Resources/GameOfLife/icon.png differ
 diff --git c/examples/CMakeLists.txt i/examples/CMakeLists.txt
 index 07e01f13..a6d64ecd 100644
 --- c/examples/CMakeLists.txt
@@ -642,14 +618,14 @@ index 00000000..1a1bc5ae
 +      else
 +      {
 +        SDL_SetRenderDrawColor( renderer, 0xFF, 0xFF, 0xFF, 0xFF );
-+        
++
 +        int imgFlags = IMG_INIT_PNG;
 +        if( !( IMG_Init( imgFlags ) & imgFlags ) )
 +        {
 +          printf( "SDL_image could not initialize! SDL_image Error: %s\n", IMG_GetError() );
 +          initialized = false;
 +        }
-+        
++
 +        if( TTF_Init() == -1 )
 +        {
 +          printf( "SDL_ttf could not initialize! SDL_ttf Error: %s\n", TTF_GetError() );
@@ -666,15 +642,15 @@ index 00000000..1a1bc5ae
 +  cell.free();
 +  bg_light.free();
 +  bg_dark.free();
-+  
++
 +  TTF_CloseFont( font );
 +  font = NULL;
-+  
++
 +  SDL_DestroyRenderer( renderer );
 +  SDL_DestroyWindow( window );
 +  renderer = NULL;
 +  window = NULL;
-+  
++
 +  TTF_Quit();
 +  IMG_Quit();
 +  SDL_Quit();
@@ -683,7 +659,7 @@ index 00000000..1a1bc5ae
 +bool loadAssets()
 +{
 +  bool loaded = true;
-+  
++
 +  if ( !cell.loadFromFile( IMG_CELL, renderer ) )
 +  {
 +    printf( "Failed to load %s\n", IMG_CELL );
@@ -695,13 +671,13 @@ index 00000000..1a1bc5ae
 +    printf( "Failed to load %s\n", BG_LIGHT );
 +    loaded = false;
 +  }
-+  
++
 +  if ( !bg_dark.loadFromFile( BG_DARK, renderer ) )
 +  {
 +    printf( "Failed to load %s\n", BG_DARK );
 +    loaded = false;
 +  }
-+  
++
 +  font = TTF_OpenFont( FONT_COMFORTAA, 28 );
 +  if ( font == NULL )
 +  {
