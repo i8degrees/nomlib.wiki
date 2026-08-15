@@ -1,0 +1,118 @@
+<svg xmlns="http://w3.org" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1f2937" />
+    </linearGradient>
+
+    <!-- Node Gradients -->
+    <linearGradient id="alc-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="ctx-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#0e7490" />
+    </linearGradient>
+    <linearGradient id="listener-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="source-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="buffer-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#be185d" />
+    </linearGradient>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+
+    <!-- Marker Arrow -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9ca3af" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bg-grad)" />
+
+  <!-- Global Connections / Pipelines -->
+  <g stroke="#4b5563" stroke-width="2" fill="none" stroke-dasharray="4,4">
+    <!-- Context to Listener (Logical Link) -->
+    <path d="M 400, 185 L 200, 260" marker-end="url(#arrow)" />
+    <!-- Context to Sources -->
+    <path d="M 400, 185 L 470, 260" marker-end="url(#arrow)" />
+    <path d="M 400, 185 L 670, 260" marker-end="url(#arrow)" />
+  </g>
+
+  <!-- Device to Context Solid Link -->
+  <path d="M 400, 85 L 400, 135" stroke="#3b82f6" stroke-width="3" fill="none" marker-end="url(#arrow)" />
+
+  <!-- Source to Buffer Relationships -->
+  <path d="M 470, 310 L 470, 385" stroke="#9ca3af" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M 670, 310 L 670, 385" stroke="#9ca3af" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <!-- Shared Buffer Reference Indicator -->
+  <path d="M 670, 310 L 490, 400" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2,2" fill="none" marker-end="url(#arrow)" />
+
+  <!-- Hardware Layer: ALCdevice -->
+  <g filter="url(#shadow)">
+    <rect x="280" y="30" width="240" height="55" rx="8" fill="url(#alc-grad)" stroke="#60a5fa" stroke-width="1" />
+    <text x="400" y="52" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">ALCdevice</text>
+    <text x="400" y="70" fill="#93c5fd" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Physical/Virtual Audio Hardware</text>
+  </g>
+
+  <!-- State Layer: ALCcontext -->
+  <g filter="url(#shadow)">
+    <rect x="280" y="135" width="240" height="55" rx="8" fill="url(#ctx-grad)" stroke="#22d3ee" stroke-width="1" />
+    <text x="400" y="157" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">ALCcontext</text>
+    <text x="400" y="175" fill="#a5f3fc" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Render State / Thread Space</text>
+  </g>
+
+  <!-- 3D Environment Space Boundary Box -->
+  <rect x="70" y="220" width="690" height="250" rx="12" fill="none" stroke="#374151" stroke-width="2" />
+  <text x="85" y="242" fill="#4b5563" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" letter-spacing="1">3D ENVIRONMENT</text>
+
+  <!-- The Single Listener -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="260" width="220" height="55" rx="6" fill="url(#listener-grad)" stroke="#34d399" stroke-width="1" />
+    <text x="200" y="282" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Listener (Exactly 1)</text>
+    <text x="200" y="300" fill="#a7f3d0" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Tracks Position &amp; Orientation</text>
+  </g>
+
+  <!-- Spatial Audio Sources -->
+  <!-- Source 1 -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="260" width="180" height="55" rx="6" fill="url(#source-grad)" stroke="#fbbf24" stroke-width="1" />
+    <text x="470" y="282" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">AL_SOURCE 1</text>
+    <text x="470" y="300" fill="#fde68a" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Emitter (3D Coordinates)</text>
+  </g>
+
+  <!-- Source 2 -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="260" width="180" height="55" rx="6" fill="url(#source-grad)" stroke="#fbbf24" stroke-width="1" />
+    <text x="670" y="282" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">AL_SOURCE N</text>
+    <text x="670" y="300" fill="#fde68a" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Emitter (3D Coordinates)</text>
+  </g>
+
+  <!-- Audio Memory Buffers -->
+  <!-- Buffer 1 -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="385" width="180" height="55" rx="6" fill="url(#buffer-grad)" stroke="#f472b6" stroke-width="1" />
+    <text x="470" y="407" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">AL_BUFFER A</text>
+    <text x="470" y="425" fill="#fbcfe8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Raw PCM Sound Samples</text>
+  </g>
+
+  <!-- Buffer 2 -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="385" width="180" height="55" rx="6" fill="url(#buffer-grad)" stroke="#f472b6" stroke-width="1" />
+    <text x="670" y="407" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">AL_BUFFER B</text>
+    <text x="670" y="425" fill="#fbcfe8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Raw PCM Sound Samples</text>
+  </g>
+</svg>
+
