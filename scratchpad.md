@@ -377,3 +377,7 @@ cmake --preset debug-clang \
     -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake \
     -DVCPKG_OVERLAY_PORTS=$HOME/Projects/vcpkg-ports.git/ports
 ```
+
+mkdir build && cd build
+cmake .. -G "Visual Studio 17 2022" -T "ClangCL"
+cmake --build . --config Release
