@@ -381,3 +381,17 @@ cmake --preset debug-clang \
 mkdir build && cd build
 cmake .. -G "Visual Studio 17 2022" -T "ClangCL"
 cmake --build . --config Release
+
+```
+NOMLIB_RESOURCES_DIR -> NOM_EXAMPLES_RESOURCES_DIR
+NOM_EXAMPLES_RESOURCES_DIR -> ${PROJECT_SOURCE_DIR}/Resources/examples
+EXAMPLES_INSTALL_DIR -> "${CMAKE_INSTALL_DATAROOTDIR}/nomlib"
+NOMLIB_SHARED_SUPPORT_DIR -> ${PROJECT_SOURCE_DIR}/Resources/SharedSupport
+
+NOM_TESTS_RESOURCES_DIR -> ${PROJECT_SOURCE_DIR}/Resources/tests
+```
+
+```shell
+cloc . --config=.clocsettings --yaml --report=report.yaml
+```
+
