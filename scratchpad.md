@@ -395,3 +395,6 @@ NOM_TESTS_RESOURCES_DIR -> ${PROJECT_SOURCE_DIR}/Resources/tests
 cloc . --config=.clocsettings --yaml --report=report.yaml
 ```
 
+### additional tools
+
+- [OpenSSH on Windows](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration)
