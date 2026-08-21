@@ -2,7 +2,7 @@ Welcome to the nomlib wiki!
 
 ## Development Tooling
 
-* [CI - Docker Templates](https://github.com/i8degrees/nomlib/wiki/CI:-Docker-templates)
+* [CI - Docker Templates](https://github.com/i8degrees/nomlib/wiki/CI_Docker-templates)
 
 ## Examples
 
@@ -24,4 +24,4 @@ Welcome to the nomlib wiki!
 
 ## Archived
 
-* [libra.local: CI Build Bot with Jenkins](https://github.com/i8degrees/nomlib/wiki/libra.local:-CI-Build-Bot-with-Jenkins)
+* [libra.local: CI Build Bot with Jenkins](https://github.com/i8degrees/nomlib/wiki/libra_CI-Build-Bot-with-Jenkins)
