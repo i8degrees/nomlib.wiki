@@ -1,7 +1,7 @@
 
-#include "nomlib-core/core.hpp"
-#include "nomlib-math/math.hpp"
-//#include "nomlib-system/system.hpp"
+#include "nomlib/core.hpp"
+#include "nomlib/math.hpp"
+#include "nomlib/system.hpp"
 
 using namespace std;
 using namespace nom;
