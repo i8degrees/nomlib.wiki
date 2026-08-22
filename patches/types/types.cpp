@@ -3,10 +3,10 @@
 //
 #include <cassert>
 #include <cstdint>
-
+using namespace std;
 int main(int argc, char* argv[]) {
 
-	assert(sizeof(std::size_t) == 8);
+	assert(sizeof(size_t) == 8);
 
 #if defined(__WIN32__)
 	assert(sizeof(unsigned long) == 4); // win32
