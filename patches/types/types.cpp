@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <string>
 
 using namespace std;
 
@@ -15,15 +16,22 @@ int main(int argc, char* argv[]) {
   cout << "int32" << " " << sizeof(int32_t) << "\n";
   cout << "int64" << " " << sizeof(int64_t) << "\n";
   cout << "int32*" << " " << sizeof(int32_t*) << "\n";
-  cout << "int64*" << sizeof(int64_t*) << "\n";
+  cout << "int64*" << " " << sizeof(int64_t*) << "\n";
+  cout << "char" << " " << sizeof(char) << "\n";
+  cout << "wchar" << " " << sizeof(wchar_t) << "\n";
+  cout << "wchar*" << " " << sizeof(wchar_t*) << "\n";
+  //cout << "u16string" << "" << sizeof(std::u16string) << "\n";
+  //cout << "u32string" << "" << sizeof(std::u32string) << "\n";
   assert(sizeof(size_t) == 8);
 
-#if defined(__WIN32__)
+#if defined(__WIN32__) || defined(_WIN32)
 	assert(sizeof(unsigned long) == 4); // win32
 	assert(sizeof(signed long) == 4);
+  assert(sizeof(wchar_t) == 4);
 #else
   assert(sizeof(unsigned long) == 8); // linux
 	assert(sizeof(signed long) == 8);
+  assert(sizeof(wchar_t) == 4);
 #endif
 
 	assert(sizeof(sizeof(int32_t*) == 8));
