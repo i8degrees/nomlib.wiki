@@ -19,8 +19,8 @@ int main(int argc, char* argv[]) {
   assert(sizeof(size_t) == 8);
 
 #if defined(__WIN32__)
-	assert(sizeof(unsigned long) == 8); // win32
-	assert(sizeof(signed long) == 8);
+	assert(sizeof(unsigned long) == 4); // win32
+	assert(sizeof(signed long) == 4);
 #else
   assert(sizeof(unsigned long) == 8); // linux
 	assert(sizeof(signed long) == 8);
