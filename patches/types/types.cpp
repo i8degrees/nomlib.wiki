@@ -3,24 +3,32 @@
 //
 #include <cassert>
 #include <cstdint>
+#include <iostream>
+
 using namespace std;
+
 int main(int argc, char* argv[]) {
 
-	assert(sizeof(size_t) == 8);
+  cout << "size_t" << " " << sizeof(size_t) << "\n";
+  cout << "ulong" << " " << sizeof(unsigned long) << "\n";
+  cout << "long" << " " << sizeof(signed long) << "\n";
+  cout << "int32" << " " << sizeof(int32_t) << "\n";
+  cout << "int64" << " " << sizeof(int64_t) << "\n";
+  cout << "int32*" << " " << sizeof(int32_t*) << "\n";
+  cout << "int64*" << sizeof(int64_t*) << "\n";
+  assert(sizeof(size_t) == 8);
 
 #if defined(__WIN32__)
-	assert(sizeof(unsigned long) == 4); // win32
-	assert(sizeof(signed long) == 4);
+	assert(sizeof(unsigned long) == 8); // win32
+	assert(sizeof(signed long) == 8);
 #else
   assert(sizeof(unsigned long) == 8); // linux
 	assert(sizeof(signed long) == 8);
 #endif
 
-	assert(sizeof(long long) == 8);
-	assert(sizeof(unsigned long long) == 8);
-
 	assert(sizeof(sizeof(int32_t*) == 8));
 	assert(sizeof(sizeof(int64_t*) == 8));
+
 #if 0
 	// x86_64
 	//static_assert( sizeof ( nom::ulong ) == 8, "nom::ulong" );

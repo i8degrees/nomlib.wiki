@@ -4,16 +4,17 @@ CXXFLAGS ?= -std=c++14
 LDFLAGS ?=
 
 SOURCES ?= types.cpp
+
 EXE_OUT ?= types
 
 CC ?= clang
 CXX ?= clang++
 
-all: build
+all: clean build
 
 build: $(SOURCES)
-	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(EXE_OUT)
+	clang++ $(CXXFLAGS) $(SOURCES) -o $(EXE_OUT).exe
 
 clean: $(EXE_OUT)
-	rm -f $(EXE_OUT)
+	rm -f $(EXE_OUT).exe
 
