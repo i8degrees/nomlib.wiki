@@ -1,0 +1,73 @@
+diff --git i/examples/nom_gamecontroller_ev/gamecontroller_events.cpp w/examples/nom_gamecontroller_ev/gamecontroller_events.cpp
+index a5278914..a098d28d 100644
+--- i/examples/nom_gamecontroller_ev/gamecontroller_events.cpp
++++ w/examples/nom_gamecontroller_ev/gamecontroller_events.cpp
+@@ -34,12 +34,20 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include <nomlib/system/GameControllerEventHandler.hpp>
+ 
+ using namespace nom;
+-/// \brief The file used for resource path lookups for this example.
+-const std::string RES_FILE = "InputDevices.json";
++using namespace std;
+ 
+ class App: public nom::SDLApp
+ {
+   public:
++    /// \brief The file used for resource path lookups for this example.
++    const std::vector<string> resource_files = {
++      "InputDevices.json",
++      "Resources/SharedSupport/InputDevices.json",
++      "../../../Resources/SharedSupport/InputDevices.json"
++      "../../Resources/SharedSupport/InputDevices.json"
++      "../Resources/SharedSupport/InputDevices.json"
++    };
++
+     App()
+     {
+       NOM_LOG_TRACE_PRIO(NOM_LOG_CATEGORY_TRACE, NOM_LOG_PRIORITY_VERBOSE);
+@@ -188,14 +196,25 @@ class App: public nom::SDLApp
+       nom::InputAction action;
+ 
+       nom::uint32 window_flags = SDL_WINDOW_RESIZABLE;
+-
++      for(auto itr = App::resource_files.begin(); itr != App::resource_files.end(); ++itr) {
++        if( this->res.load_file(*itr, "resources") == true ) {
++          NOM_LOG_INFO(NOM_LOG_CATEGORY_APPLICATION,
++            "Resolved the resource path at", *itr);
++          break;
++        } else {
++          NOM_LOG_ERR(NOM_LOG_CATEGORY_APPLICATION,
++            "Could not resolve the resource path from the file at", *itr);
++          continue;
++        }
++      }
++#if 0
+       if( this->res.load_file(RES_FILE, "resources") == false ) {
+         NOM_LOG_ERR(  NOM_LOG_CATEGORY_APPLICATION,
+                       "Could not resolve the resource path from the file:",
+                       RES_FILE );
+         return false;
+       }
+-
++#endif
+       this->db_filename = res.path() + "gamecontrollerdb.txt";
+ 
+       if( this->window.create( APP_NAME, WINDOW_RESOLUTION,
+@@ -654,6 +673,7 @@ class App: public nom::SDLApp
+ 
+ int main(nom::int32 argc, char* argv[])
+ {
++#if 0
+   // Fatal error; if we are not able to complete this step, it means that
+   // we probably cannot rely on our resource paths!
+   if( nom::init(argc, argv) == false ) {
+@@ -661,7 +681,8 @@ int main(nom::int32 argc, char* argv[])
+                   "Could not initialize nomlib." );
+     return NOM_EXIT_FAILURE;
+   }
+-
++#endif
++  nom::init_third_party(0);
+   atexit(nom::quit);
+ 
+   nom::SDL2Logger::set_logging_priority(  NOM_LOG_CATEGORY_EVENT,
