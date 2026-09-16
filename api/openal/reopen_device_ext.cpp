@@ -11,13 +11,13 @@ volatile bool g_DefaultDeviceChanged = false;
 LPALCREOPENDEVICESOFT alcReopenDeviceSOFT = NULL;
 
 // 1. System event callback
-void ALC_APIENTRY MySystemEventCallback(ALCenum eventType, ALCenum deviceType, 
-                                        ALCdevice *device, ALCsizei length, 
+void ALC_APIENTRY openal_event_callback(ALCenum eventType, ALCenum deviceType,
+                                        ALCdevice *device, ALCsizei length,
                                         const ALCchar *message, void *userParam)
 {
     // CRITICAL: Do NOT execute OpenAL / ALC logic here.
     // Filter for playback device default shifts.
-    if (eventType == ALC_EVENT_TYPE_DEFAULT_DEVICE_CHANGED_SOFT && 
+    if (eventType == ALC_EVENT_TYPE_DEFAULT_DEVICE_CHANGED_SOFT &&
         deviceType == ALC_PLAYBACK_DEVICE_SOFT)
     {
         g_DefaultDeviceChanged = true;
@@ -33,6 +33,8 @@ int main()
     ALCcontext *context = alcCreateContext(device, NULL);
     alcMakeContextCurrent(context);
 
+
+
     // 2. Validate availability of BOTH extensions
     if (!alcIsExtensionPresent(device, "ALC_SOFT_system_events") ||
         !alcIsExtensionPresent(device, "ALC_SOFT_reopen_device"))
@@ -44,11 +46,11 @@ int main()
     }
 
     // 3. Load dynamic function pointers
-    LPALCEVENTCONTROLSOFT alcEventControlSOFT = 
+    LPALCEVENTCONTROLSOFT alcEventControlSOFT =
         (LPALCEVENTCONTROLSOFT)alcGetProcAddress(device, "alcEventControlSOFT");
-    LPALCEVENTCALLBACKSOFT alcEventCallbackSOFT = 
+    LPALCEVENTCALLBACKSOFT alcEventCallbackSOFT =
         (LPALCEVENTCALLBACKSOFT)alcGetProcAddress(device, "alcEventCallbackSOFT");
-    
+
     // Cache the reopen procedure globally or within your engine context
     alcReopenDeviceSOFT = (LPALCREOPENDEVICESOFT)alcGetProcAddress(device, "alcReopenDeviceSOFT");
 
@@ -59,11 +61,12 @@ int main()
     }
 
     // 4. Configure and enable default device change tracking
-    alcEventCallbackSOFT(MySystemEventCallback, NULL);
+    alcEventCallbackSOFT(openal_event_callback, NULL);
     ALCenum eventsToEnable[] = { ALC_EVENT_TYPE_DEFAULT_DEVICE_CHANGED_SOFT };
     alcEventControlSOFT(1, eventsToEnable, ALC_TRUE);
 
-    printf("Audio pipeline ready. Seamlessly tracking default device changes...\n");
+
+
 
     // Main Loop Simulation
     while (true)
@@ -97,4 +100,3 @@ int main()
     alcCloseDevice(device);
     return 0;
 }
-
