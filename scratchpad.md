@@ -398,3 +398,7 @@ cloc . --config=.clocsettings --yaml --report=report.yaml
 ### additional tools
 
 - [OpenSSH on Windows](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration)
+
+VCPKG_INSTALL_OPTIONS=--allow-unsupported
+CMAKE_OSX_ARCHITECTURES=arm64
+
