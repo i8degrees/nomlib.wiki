@@ -416,14 +416,35 @@ CMAKE_OSX_ARCHITECTURES=arm64
 - `vcpkg` is optional but recommended. The `VCPKG_ROOT` environment must be
 set to the path of where you have installed vcpkg to, such as `~/.local/share/vcpkg`.
 
-- Debian / Ubuntu: `sudo apt install build-essential pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dev`
+`SDL2` wayland support requires the following programs from the system package manager:
 
-- Arch Linux: `sudo pacman -S --needed base-devel pkgconf libx11 libxext libxrandr libxcursor libxi libxfixes libxss wayland wayland-protocols libxkbcommon mesa`
+- **Debian / Ubuntu**: `sudo apt install build-essential pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dev`
 
-- Fedora: `sudo dnf install gcc-c++ pkgconf-pkg-config libX11-devel libXext-devel libXrandr-devel libXcursor-devel libXi-devel libXfixes-devel libXScrnSaver-devel wayland-devel libxkbcommon-devel mesa-libGL-devel`
+- **Arch Linux**: `sudo pacman -S --needed base-devel pkgconf libx11 libxext libxrandr libxcursor libxi libxfixes libxss wayland wayland-protocols libxkbcommon mesa`
+
+- **Fedora**: `sudo dnf install gcc-c++ pkgconf-pkg-config libX11-devel libXext-devel libXrandr-devel libXcursor-devel libXi-devel libXfixes-devel libXScrnSaver-devel wayland-devel libxkbcommon-devel mesa-libGL-devel`
+
+`alsa` currently requires the following programs from the system package manager:
+
+`autoconf autoheader aclocal automake libtoolize`
+
+On Debian and Ubuntu derivatives:
+    `sudo apt install autoconf libtool`
+
+On recent Red Hat and Fedora derivatives:
+    `sudo dnf install autoconf libtool`
+
+On Arch Linux and derivatives:
+    `sudo pacman -S autoconf automake libtool`
+
+On Alpine:
+    `apk add autoconf automake libtool`
 
 [100]: ./third-party/README.md
 
 ### dependencies for building nomlib's documentation
 
+- **Debian / Ubuntu**: `sudo apt install doxygen graphviz`
 - **Arch Linux**: `sudo pacman -S doxygen graphviz texlive-latexextra`
+- **Fedora / Redhat**: `sudo dnf install`
+
