@@ -404,3 +404,26 @@ cloc . --config=.clocsettings --yaml --report=report.yaml
 VCPKG_INSTALL_OPTIONS=--allow-unsupported
 CMAKE_OSX_ARCHITECTURES=arm64
 
+## feature/update-README-deps
+
+- [ ] replace VCPKG_ROOT init by `git submodule add https://github.com/microsoft/vcpkg vendor/vcpkg.git` and setup our build env to use `VCPKG_ROOT=vendor/vcpkg.git/vcpkg`.
+- [ ]
+
+### pre-requisite dependencies for building nomlib
+
+**NOTE**: The following dependencies are required for building nomlib from source --  [dependencies][100] that nomlib links to.
+
+- `vcpkg` is optional but recommended. The `VCPKG_ROOT` environment must be
+set to the path of where you have installed vcpkg to, such as `~/.local/share/vcpkg`.
+
+- Debian / Ubuntu: `sudo apt install build-essential pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dev`
+
+- Arch Linux: `sudo pacman -S --needed base-devel pkgconf libx11 libxext libxrandr libxcursor libxi libxfixes libxss wayland wayland-protocols libxkbcommon mesa`
+
+- Fedora: `sudo dnf install gcc-c++ pkgconf-pkg-config libX11-devel libXext-devel libXrandr-devel libXcursor-devel libXi-devel libXfixes-devel libXScrnSaver-devel wayland-devel libxkbcommon-devel mesa-libGL-devel`
+
+[100]: ./third-party/README.md
+
+### dependencies for building nomlib's documentation
+
+- **Arch Linux**: `sudo pacman -S doxygen graphviz texlive-latexextra`
