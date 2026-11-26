@@ -101,12 +101,12 @@ CMAKE_TOOLCHAIN_FILE=/home/jeff/.local/share/vcpkg/scripts/buildsystems/vcpkg.cm
 /usr/bin/ld: /home/jeff/Projects/nomlib.git/build/release/vcpkg_installed/x64-linux-dynamic/lib/libRocketCore.so.1: error adding symbols: DSO missing from command line
 ```
 
-- [ ] investigate why libRocket is returning `custom` for its version
+- [x] investigate why libRocket is returning `custom` for its version
 
-- [ ] file bug for renderfont example, the given file path should be transformed into an absolute path, or we should append the current working directory to the path that is given;
+- [x] file bug for renderfont example, the given file path should be transformed into an absolute path, or we should append the current working directory to the path that is given;
   * add `cwd.currentPath()` to file path
 
-- [ ] file bug for resolving ImageDiffTest errors due to resources path; add `+ "tests" + p.native()`
+- [x] file bug for resolving ImageDiffTest errors due to resources path; add `+ "tests" + p.native()`
   * `const std::string RESOURCES_PATH =  cwd.currentPath() + p.native() + "Resources"
                                     + p.native() + "tests" + p.native() + "ImageDiffTest" + p.native();`
 
@@ -132,7 +132,7 @@ cmake --install build/release-dynamic \
 
 - [ ] move unused cmake modules at `cmake/modules/` to `Resources/CMake`
 or so
-- [ ] remove `cmake/toolchains/vcpkg.cmake`
+- [x] remove `cmake/toolchains/vcpkg.cmake`
 - [ ] add `init_nom_cmdline_args` function using TCLAP (privately)
 
 - [ ] add example with three cmdline args -- input & output filename and
@@ -247,115 +247,6 @@ suffix.
 - [ ] create example that can be used to test spritesheets made with our
 custom exporter script made for TexturePacker
 
-## gdb
-
-```shell
-(gdb) set args -i Resources/tests/audio/ALAudioTest/audio-channel-front-center.wav
-(gdb) break src/actions/PlayAudioSource.cpp:94
-(gdb) break examples/nom_sfx/audio.cpp:324
-(gdb) run
-(gdb) bt full
-Thread 1 "nom_sfx" hit Breakpoint 1.2, nom::PlayAudioSource::PlayAudioSource (this=0x5555555dc730, dev=0x5555558d3ed0,
-    filename=0x55555559b150 "Resources/tests/audio/ALAudioTest/audio-channel-front-center.wav")
-    at /home/jeff/Projects/nomlib.git/src/actions/PlayAudioSource.cpp:94
-94      NOM_LOG_INFO(NOM_LOG_CATEGORY_APPLICATION, "elapsed_seconds: ", this->audible_[buffer_idx]->elapsed_seconds);
-(gdb) print this->audible_
-$1 = std::vector of length 33, capacity 64 = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x5555558d5060}
-
-(gdb) bt full
-#0  nom::PlayAudioSource::PlayAudioSource (this=0x5555555dc730, dev=0x5555558d3ed0,
-    filename=0x55555559b150 "Resources/tests/audio/ALAudioTest/audio-channel-front-center.wav")
-    at /home/jeff/Projects/nomlib.git/src/actions/PlayAudioSource.cpp:94
-        buffer = 0x5555558d5060
-        buffer_idx = 0
-        samples_per_second = 48000
-        num_channels = 1
-        channel_format = 3
-        metadata = {frame_count = 68545, sample_count = 68545, sample_rate = 48000, channel_count = 1, duration = 1.42802083,
-          total_bytes = 137090, channel_format = 3, seekable = true, tags = {title = 0x7ffff7efa1ac "",
-            copyright = 0x7ffff7efa1ac "", software = 0x555555922dd8 "Lavf62.3.100 (libsndfile-1.2.2)", artist = 0x7ffff7efa1ac "",
-            comment = 0x555555922dc0 "sound-theme-freedesktop", date = 0x7ffff7efa1ac "", album = 0x7ffff7efa1ac "",
-            license = 0x7ffff7efa1ac "", track_number = 0x7ffff7efa1ac "", genre = 0x7ffff7efa1ac ""}}
-#1  0x0000555555563a66 in nom::create_action<nom::PlayAudioSource, nom::audio::IOAudioEngine*&, char const*> (
-    args=@0x7fffffffb280: 0x55555559b150 "Resources/tests/audio/ALAudioTest/audio-channel-front-center.wav",
-    args=@0x7fffffffb280: 0x55555559b150 "Resources/tests/audio/ALAudioTest/audio-channel-front-center.wav")
-    at /home/jeff/Projects/nomlib.git/include/nomlib/actions/IActionObject.hpp:231
-No locals.
-#2  0x000055555555fa1a in main (argc=3, argv=0x7fffffffcbb8) at /home/jeff/Projects/nomlib.git/examples/nom_sfx/audio.cpp:243
-        args = {audio_input = "Resources/tests/audio/ALAudioTest/audio-channel-front-center.wav", use_null_interface = false,
-          use_music_interface = false, audio_volume = 100, audio_loops = 1}
-        audio_thread = {_M_id = {_M_thread = 0}}
-        elapsed = {_vptr$Timer = 0x7ffff77fa970 <vtable for nom::Timer+16>, elapsed_ticks = 0, paused_ticks = 0,
-          timer_paused = false, timer_started = false, static _vtable$ = <optimized out>}
-        evt_handler = {events_ = std::deque with 0 elements, event_watchers_ = std::vector of length 0, capacity 0,
-          max_events_count_ = 0, joystick_event_handler_ = 0x0, joystick_event_type_ = nom::EventHandler::NO_EVENT_HANDLER}
-        request = {name = 0x0, engine = 0x55555557625e "openal", sample_rate = 44100, num_mono_sources = 128,
-          num_stereo_sources = 127, refresh_rate = 0, sync_context = false, flags = 0}
-        dev = 0x5555558d3ed0
-        buffer = 0x5555555dc030
-        RES_FILENAME = 0x5555555761e4 "audio.json"
-        master_gain = 100
-        pitch = 1
-        audio_pos = {static null = {static null = <same as static member of an already seen type>, static zero = {
-              static null = <same as static member of an already seen type>,
-              static zero = <same as static member of an already seen type>, x = 0, y = 0, z = 0}, x = -1, y = -1, z = -1},
-          static zero = <same as static member of an already seen type>, x = 0, y = 0, z = 0}
-        audio_velocity = {static null = {static null = <same as static member of an already seen type>, static zero = {
-              static null = <same as static member of an already seen type>,
-              static zero = <same as static member of an already seen type>, x = 0, y = 0, z = 0}, x = -1, y = -1, z = -1},
-          static zero = <same as static member of an already seen type>, x = 0, y = 0, z = 0}
-        ACTION_FADE_DISPLACEMENT = 100
-        ACTION_DURATION = 1
-        ACTION_TIMING_CURVE = {<std::_Maybe_unary_or_binary_function<float, float, float, float, float>> = {<No data fields>}, <std::_Function_base> = {static _M_max_size = 16, static _M_max_align = 8, _M_functor = {_M_unused = {
-                _M_object = 0x7ffff7f5ef40 <nom::Linear::ease_in(float, float, float, float)>,
-                _M_const_object = 0x7ffff7f5ef40 <nom::Linear::ease_in(float, float, float, float)>,
-                _M_function_pointer = 0x7ffff7f5ef40 <nom::Linear::ease_in(float, float, float, float)>,
-                _M_member_pointer = (void (std::_Undefined_class::*)(std::_Undefined_class * const)) 0x7ffff7f5ef40 <nom::Linear::ease_in(float, float, float, float)>}, _M_pod_data = "@\357\365\367\377\177\000\000\000\000\000\000\000\000\000"},
-            _M_manager = 0x7ffff7f63290 <std::_Function_handler<float (float, float, float, float), float (*)(float, float, float, float)>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)>},
-          _M_invoker = 0x7ffff7f63240 <std::_Function_handler<float (float, float, float, float), float (*)(float, float, float, float)>::_M_invoke(std::_Any_data const&, float&&, float&&, float&&, float&&)>}
-        ACTION_SPEED = 1
-        audio_player = {static DEBUG_CLASS_NAME = 0x7ffff7f9a32d "[ActionPlayer]:", player_state_ = nom::ActionPlayer::RUNNING,
-          actions_ = std::map with 0 elements, free_list_ = std::deque with 0 elements}
-        playback_action = <error reading variable: Cannot access memory at address 0x12>
-        last_delta = 32767
-        playback_state = 4155468423
-        info = {frame_count = 15, sample_count = 140737348856578, sample_rate = 4153084935, channel_count = 32767,
-          duration = 2.1019477e-44, total_bytes = 140737348856594, channel_format = 4153085187, seekable = 255, tags = {
-            title = 0xe <error: Cannot access memory at address 0xe>, copyright = 0x7ffff7af6b22 "alGetListeneri",
-            software = 0x7ffff78b0ddf <alGetListeneri(ALenum, ALint*)> "UH\211\345H\203\3540\211}\334H\211u\320dH\213\004%(",
-            artist = 0xf <error: Cannot access memory at address 0xf>, comment = 0x7ffff7af6b31 "alGetListener3i",
-            date = 0x7ffff78b0ebb <alGetListener3i(ALenum, ALint*, ALint*, ALint*)> "UH\211\345H\203\354@\211}\334H\211u\320H\211U\310H\211M\300dH\213\004%(", album = 0xf <error: Cannot access memory at address 0xf>, license = 0x7ffff7af6b41 "alGetListeneriv",
-            track_number = 0x7ffff78b0fb7 <alGetListeneriv(ALenum, ALint*)> "UH\211\345H\203\3540\211}\334H\211u\320dH\213\004%(",
-            genre = 0xc <error: Cannot access memory at address 0xc>}}
-        playback_pos = 4.59163468e-41
-        playback_eof = false
-```
-
-```shell
-# using laura_ff1-s16.wav, a 93.995s sound source for streaming
-Thread 1 "nom_sfx" hit Breakpoint 2, main (argc=3, argv=0x7fffffffcbc8)
-    at /home/jeff/Projects/nomlib.git/examples/nom_sfx/audio.cpp:324
-324         audio_player.update(elapsed_delta);
-(gdb) c
-Continuing.
-[ALSOFT] (EE) Wait timeout... buffer size too low?
-INFO: !! NULLPTR !!
-INFO: [PlayAudioSource]: BEGIN at 0
-
-Thread 1 "nom_sfx" hit Breakpoint 1, nom::PlayAudioSource::next_frame (this=0x5555555dc720, delta_time=0)
-    at /home/jeff/Projects/nomlib.git/src/actions/PlayAudioSource.cpp:229
-229       return this->update(delta_time, 0.0f, 0.0f, this->duration());
-(gdb) c
-Continuing.
-[ALSOFT] (EE) Wait timeout... buffer size too low?
-
-Thread 1 "nom_sfx" received signal SIGSEGV, Segmentation fault.
-0x00007ffff7f965ca in nom::PlayAudioSource::update (this=0x5555555dc720, t=0, b=0 '\000', c=0, d=93.9943771)
-    at /home/jeff/Projects/nomlib.git/src/actions/PlayAudioSource.cpp:160
-160       int16* samples = NOM_SCAST(int16*, this->audible_[current_frame]->samples);
-```
-
 ### ttcards
 
 #### static build
@@ -379,17 +270,8 @@ cmake --preset debug-clang \
 ```
 
 mkdir build && cd build
-cmake .. -G "Visual Studio 17 2022" -T "ClangCL"
+make .. -G "Visual Studio 17 2022" -T "ClangCL"
 cmake --build . --config Release
-
-```
-NOMLIB_RESOURCES_DIR -> NOM_EXAMPLES_RESOURCES_DIR
-NOM_EXAMPLES_RESOURCES_DIR -> ${PROJECT_SOURCE_DIR}/Resources/examples
-EXAMPLES_INSTALL_DIR -> "${CMAKE_INSTALL_DATAROOTDIR}/nomlib"
-NOMLIB_SHARED_SUPPORT_DIR -> ${PROJECT_SOURCE_DIR}/Resources/SharedSupport
-
-NOM_TESTS_RESOURCES_DIR -> ${PROJECT_SOURCE_DIR}/Resources/tests
-```
 
 ```shell
 cloc . --config=.clocsettings --yaml --report=report.yaml
