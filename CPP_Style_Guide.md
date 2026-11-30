@@ -1,20 +1,33 @@
-# C++ Style Guide #
+---
+---
+
+# CPP Style Guide
+
+## C++ Style Guide
 
 C++ is the main development language used by nomlib.
 
-The goal of this guide is to manage the many complexities of C++ by describing in detail the dos and don'ts of writing C++ code for this library. These rules exist to keep the code base manageable while still allowing coders to use C++ language features productively.
+The goal of this guide is to manage the many complexities of C++ by
+describing in detail the dos and don'ts of writing C++ code for this library.
+These rules exist to keep the code base manageable while still allowing coders
+to use C++ language features productively.
 
-This this guide is not a C++ tutorial: I assume that the reader is familiar with the language and the terminology used below.
+**This guide is not a C++ tutorial**: I assume that the reader is familiar
+with the language and the terminology used below.
 
-Many thanks goes to the [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml) for making this styling guide possible in such a short manner of time, with what I feel is a concise, if not *overly* concise source of information for nomlib developers. Shamelessly, I have mostly copied and pasted verbatim from the guide, and then modify the information as necessary to suit this project.
+Many thanks go to the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) for making this styling guide possible in such a short amount of time, with what I feel is a concise, if not *overly* concise source of information for nomlib developers. Shamelessly, I have mostly copied and pasted verbatim from the guide, and then modified the information as necessary to suit this project.
 
-## Header Files ##
+### Header Files
 
-In general, every **.cpp** file should have an associated **.hpp** file.  There are some common exceptions, such as unit tests and small .cpp files containing just a **main()** function.
+In general, every **.cpp** file should have an associated **.hpp** file.
+There are some common exceptions, such as unit tests and small `.cpp` files
+containing just a **main()** function.
 
-### The #define guard ###
+### The #define guard
 
-All header files must include a **#define** guard to prevent multiple inclusion, with a comment depicting the end of the preprocessing block. The format of the symbol name should be *\<PROJECT>_\<FILE>_HPP*.
+All header files must include a **#define** guard to prevent multiple 
+inclusion, with a comment depicting the end of the preprocessing block. The 
+format of the symbol name should be *\<PROJECT>_\<FILE>_HPP*.
 
 ```c++
 #ifndef NOMLIB_TEMPLATE_HPP
@@ -25,44 +38,65 @@ All header files must include a **#define** guard to prevent multiple inclusion,
 #endif // include guard defined
 ```
 
-### Forward Declarations ###
+Alternatively, one can take advantage of the modern `pragma once` if supported
+in the compiler environment.
 
-You may forward declare ordinary classes and structs in order to avoid unnecessary **#include**s.
+### Forward Declarations
 
-* When using a function declared in a header file, always **#include** that header.
+You may forward declare ordinary classes and structs in order to avoid 
+unnecessary **#include**s.
+
+* When using a function declared in a header file, always **#include** that 
+header.
+
 * When using a class template, prefer to **#include** its header file.
-* When using an ordinary class, relying on a forward declaration is OK, but be wary of situations where a forward declaration may be insufficient or incorrect; when in doubt, just **#include** the appropriate header.
+
+* When using an ordinary class, relying on a forward declaration is OK, but 
+be wary of situations where a forward declaration may be insufficient or 
+incorrect; when in doubt, just **#include** the appropriate header.
+
 * Do not replace data members with pointers just to avoid an #include.
 
 [TODO: Example]
 
-### Function Parameter Ordering ###
+### Function Parameter Ordering
 
 Paramater order should be: inputs, then outputs.
 
-* Input parameters are usually values or **const** references whereas output and input/output parameters will generally be non-**const** pointers.
-* Paramaters that are both input and output (often classes/structs) muddy the waters, and as always, consistency with related functions may require you to bend the rule.
+* Input parameters are usually values or **const** references whereas output 
+and input/output parameters will generally be non-**const** pointers.
 
-### Names and Order of Includes ###
+* Paramaters that are both input and output (often classes/structs) muddy 
+the waters, and as always, consistency with related functions may require you 
+to bend the rule.
 
-Use standard order for readability and to avoid hidden dependencies: C/C++ libraries, other libraries and lastly, project header files.
+### Names and Order of Includes
 
-All of a project's header files should be listed as descendants of the project's source directory without use of UNIX directory shortcuts . (the current directory) or .. (the parent directory).
+Use standard order for readability and to avoid hidden dependencies:
+C/C++ libraries, other libraries and lastly, project header files.
+
+All of a project's header files should be listed as descendants of the
+project's source directory without use of UNIX directory shortcuts `.`
+(the current directory) or `..` (the parent directory).
 
 ```c++
 #include "nomlib/system/File.hpp"
 ```
 
 * Except for standard C/C++ libaries, double quotes should be used.
-* Sometimes, system-specific code needs conditional includes. Such code should put these includes after other includes where possible.
+
+* Sometimes, system-specific code needs conditional includes. Such code 
+should put these includes after other includes where possible.
 
 [TODO: Example]
 
-## Scoping ##
+## Scoping
 
-### Namespaces ###
+### Namespaces
 
-Unnamed namespaces in **.cpp** files are strongly discouraged. The name of namespaces should be based on the project and possibly its path. Do not use a **using**-directive. Do not use inline namespaces.
+Unnamed namespaces in **.cpp** files are strongly discouraged. The name of 
+namespaces should be based on the project and possibly its path. Do not use 
+a **using**-directive. Do not use inline namespaces.
 
 * Named namespaces should be nested under the base **nom** namespace.
 
@@ -75,10 +109,20 @@ namespace nom {
 ```
 
 * Do not use unnamed namespaces in **.hpp** files.
-* Do not declare anything in namespace **std**, not even forward declarations of a standard library classes. To declare entities from the standard library, include the appropiate header file(s).
-> Declaring entities in namespace **std** is undefined behavior, i.e., not portable.
-* Namespace aliases are allowed anywhere in a **.cpp**, anywhere inside the named namespace that wraps an entire **.hpp** file, and in functions and methods.
-> Note that an alias in a **.hpp** file is visible to everyone including that file, so public headers (those available outside of a project) and headers transitively included by them, should avoid definining aliases, as part of the general goal of keeping public APIs as small as possible.
+
+* Do not declare anything in namespace **std**, not even forward declarations 
+of a standard library classes. To declare entities from the standard library, 
+   include the appropiate header file(s).
+> Declaring entities in namespace **std** is undefined behavior, i.e., not 
+portable.
+
+* Namespace aliases are allowed anywhere in a **.cpp**, anywhere inside the 
+named namespace that wraps an entire **.hpp** file, and in functions and 
+methods.
+> Note that an alias in a **.hpp** file is visible to everyone including 
+that file, so public headers (those available outside of a project) and 
+headers transitively included by them, should avoid definining aliases, as 
+part of the general goal of keeping public APIs as small as possible.
 
 ```c++
 namespace nom {
@@ -90,13 +134,15 @@ namespace nom {
 } // namespace nom
 ```
 
-### Non-member, Static Member, and Global Functions ###
+### Non-member, Static Member, and Global Functions
 
-Prefer non-member functions within a namespace or static member functions to a global function; use completely global functions rarely.
+Prefer non-member functions within a namespace or static member functions 
+to a global function; use completely global functions rarely.
 
-#### Local Variables ####
+#### Local Variables
 
-Place a function's variables in the narrowest scope possible, and initialize variables in the declaration.
+Place a function's variables in the narrowest scope possible, and initialize 
+variables in the declaration.
 
 ```c++
 int i;
@@ -116,7 +162,9 @@ v.push_back ( 1 ); // Bad -- initialization is separate from declaration.
 std::vector<int> v = { 1, 2 }; // Good -- v starts initialized.
 ```
 
-If the variable is an object, its constructor is invoked every time it enters scope and is created, and its destructor is invoked every time it goes out of scope.
+If the variable is an object, its constructor is invoked every time it 
+enters scope and is created, and its destructor is invoked every time it 
+goes out of scope.
 
 ```c++
 // Inefficient implementation:
@@ -126,7 +174,8 @@ for (int i = 0; i < 1000000; ++i) {
 }
 ```
 
-It may be more efficient to declare such a variable used in a loop outside that loop:
+It may be more efficient to declare such a variable used in a loop outside 
+that loop:
 
 ```c++
 Foo f;  // My ctor and dtor get called once each.
@@ -135,59 +184,76 @@ for (int i = 0; i < 1000000; ++i) {
 }
 ```
 
-## Static and Global Variables ##
+## Static and Global Variables
 
-Static or global variables of class type are forbidden: they cause hard-to-find bugs due to indeterminate order of construction and destruction. However, such variables are allowed if they are **constexpr**: they have no dynamic initialization or destruction.
+Static or global variables of class type are forbidden: they cause 
+hard-to-find bugs due to indeterminate order of construction and destruction. 
+However, such variables are allowed if they are **constexpr**: they have no 
+dynamic initialization or destruction.
 
-## Classes ##
+## Classes
 
-### Constructors ###
+### Constructors
 
-Avoid doing complex initialization in constructors (in particular, initialization that can fail or that require virtual method calls).
+Avoid doing complex initialization in constructors (in particular, 
+initialization that can fail or that require virtual method calls).
 
-* Always add a constructor to the class, even if the constructor does nothing. Yes, even if the class is a pure abstract interface.
+* Always add a constructor to the class, even if the constructor does 
+nothing. Yes, even if the class is a pure abstract interface.
 
 ```
 class IDrawable
 {
   public:
-    IDrawable ( void ) {}
+    IDrawable() {}
 };
 ```
 
-### Destructors ###
+### Destructors
 
-Always add the destructor to the class, even if the destructor does nothing. Yes, even if the class is a pure abstract interface.
+Always add the destructor to the class, even if the destructor does nothing. 
+Yes, even if the class is a pure abstract interface.
 
 ```
 class Sprite
 {
   public:
-    ~Sprite ( void ) {}
+    ~Sprite() {}
 };
 ```
 
-### Initialization ###
+### Initialization
 
-If your class defines member variables, you must provide an in-class initializer for every member variable or write a constructor (which can be a default constructor). If you do not declare any constructors yourself then the compiler will generate a default constructor for you, which may leave some fields uninitialized or initialized to inappropriate values.
+If your class defines member variables, you must provide an in-class 
+initializer for every member variable or write a constructor (which can be a 
+default constructor). If you do not declare any constructors yourself then 
+the compiler will generate a default constructor for you, which may leave 
+some fields uninitialized or initialized to inappropriate values.
 
-### Copy Constructors ###
+### Copy Constructors
 
 [TODO]
 
-### Delegating and inheriting constructors ###
+### Delegating and inheriting constructors
 
-Use delegating and inheriting constructors when they reduce boilerplate and improve readability. Be cautious about inheriting constructors when your derived class has new member variables. Inheriting constructors may still be appropriate in that case if you can use in-class member initialization for the derived class's member variables.
+Use delegating and inheriting constructors when they reduce boilerplate and 
+improve readability. Be cautious about inheriting constructors when your 
+derived class has new member variables. Inheriting constructors may still be 
+appropriate in that case if you can use in-class member initialization for 
+the derived class's member variables.
 
-### Structs vs. Classes ###
+### Structs vs. Classes
 
-Use a **struct** only for passive objects that carry data; everything else is a **class**.
+Use a **struct** only for passive objects that carry data; everything else 
+is a **class**.
 
-### Inheritance ###
+### Inheritance
 
-Prefer composition to inheritance. Use inheritance when it makes most sense. When using inheritance, make it **public**.
+Prefer composition to inheritance. Use inheritance when it makes most sense. 
+When using inheritance, make it **public**.
 
-* Do not overuse implementation inheritance; try to restrict use to "is-a" case:
+* Do not overuse implementation inheritance; try to restrict use to "is-a" 
+case:
 
 ```
 class Sprite
@@ -195,52 +261,70 @@ class Sprite
   // ...
 };
 
-class SpriteBatch:
-                    public Sprite // "is-a" Sprite
+class SpriteBatch: public Sprite // "is-a" Sprite
 {
   // ...
 };
 
 class AnimatedSprite:
-                      public SpriteBatch // "is-a" SpriteBatch
+  public SpriteBatch // "is-a" SpriteBatch
 {
   // ...
 };
 ```
 
-* Make your destructor **virtual** when appropriate. If your class has virtual methods, its destructor should be virtual. If you anticipate your class to be inherited, your destructor should be virtual.
+* Make your destructor **virtual** when appropriate. If your class has 
+virtual methods, its destructor should be virtual. If you anticipate your 
+class to be inherited, your destructor should be virtual.
 
-* Limit the use of protected to those member functions that might need to be accessed from subclasses. Note that [data members should be private](#Access Control).
+* Limit the use of protected to those member functions that might need to be 
+accessed from subclasses. Note that [data members should be private](#Access Control).
 
-* When redefining an inherited virtual function, explicitly declare it **virtual** in the declaration of the derived class. Rationale: If **virtual** is omitted, the reader has to check all ancestors of the class in question to determine if the function is virtual or not.
+* When redefining an inherited virtual function, explicitly declare it 
+**virtual** in the declaration of the derived class. 
 
-### Multiple Inheritance ###
+Rationale: If **virtual** is omitted, the reader has to check all ancestors 
+of the class in question to determine if the function is virtual or not.
 
-Only very rarely is multiple implementation inheritance more useful than it is dangerous. It is only acceptable when, at most, one of the base classes has an implementation; all other base classes must be pure abstract interface classes tagged with the **I** prefix.
+### Multiple Inheritance
 
-### Interfaces ###
+Only very rarely is multiple implementation inheritance more useful than 
+it is dangerous. It is only acceptable when, at most, one of the base 
+classes has an implementation; all other base classes must be pure 
+abstract interface classes tagged with the **I** prefix.
+
+### Interfaces
 
 All interface classes must begin with the **I** prefix.
 
-### Operator Overloading ###
+### Operator Overloading
 
 [TODO]
 
-### Access Control ###
+### Access Control
 
-Make data members private, and provide access to them through accessor functions as needed. [TOOD: Typically a variable would be called **foo\_** and the accessor function **foo()**. You may also want a mutator function **set_foo()**. Exception: static const data members need not be private.
+Make data members private, and provide access to them through accessor 
+functions as needed. 
+
+[TOOD: Typically a variable would be called **foo\_** and the accessor function 
+**foo()**. You may also want a mutator function **set_foo()**. 
+Exception: static const data members need not be private.
 
 [TODO: The definitions of accessors are usually inlined in the header file.]
 
 See also [Inheritance](#Inheritance) and [Function Names](#Function Names).
 
-### Declaration Order ###
+### Declaration Order
 
-Use the specified order of declarations within a **class**: public: before **private:**, methods before data members (variables), etc.
+Use the specified order of declarations within a **class**: public: 
+before **private:**, methods before data members (variables), etc.
 
-Your class definition should start with its **public:** section, followed by its **protected:** section and then its **private:** section. If any of these sections are empty, omit them.
+Your class definition should start with its **private:** section, followed 
+by its **protected:** section and then its **public:** section. If any of 
+these sections are empty, omit them.
 
-Within each section, the declarations generally should be in the following order:
+Within each section, the declarations generally should be in the following 
+order:
 
 * Typedefs and Enums
 * Constructors
@@ -250,68 +334,82 @@ Within each section, the declarations generally should be in the following order
 
 Friend declarations should always be in the private section.
 
-Method definitions in the corresponding **.cpp** file should be the same as the declaration order, as much as possible.
+Method definitions in the corresponding **.cpp** file should be the same 
+as the declaration order, as much as possible.
 
-Do not put large method definitions inline in the class definition. Usually, only trivial or performance-critical, and very short, methods may be defined inline. See [Inline Functions] for more details.
+Do not put large method definitions inline in the class definition. Usually, 
+only trivial or performance-critical, and very short, methods may be 
+defined inline. See [Inline Functions] for more details.
 
-### Write Short Functions ###
+### Write Short Functions
 
 Prefer small and focused functions.
 
 [TODO: additional description?]
 
-## Ownership & Pointers ##
+## Ownership & Pointers
 
-Prefer to have single, fixed owners for dynamically allocated objects. Prefer to transfer ownership with smart pointers.
+Prefer to have single, fixed owners for dynamically allocated objects. 
+Prefer to transfer ownership with smart pointers.
 
-If dynamic allocation is necessary, prefer to keep ownership with the code that allocated it. If other code needs access to the object, consider passing it a copy, or passing a pointer or reference without transferring ownership. Prefer to use **std::unique_ptr** to make ownership transfer explicit.
+If dynamic allocation is necessary, prefer to keep ownership with the code 
+that allocated it. If other code needs access to the object, consider 
+passing it a copy, or passing a pointer or reference without transferring 
+ownership. Prefer to use **std::unique_ptr** to make ownership transfer 
+explicit.
 
 ```c++
 #include <memory>
 
 std::unique_ptr<Foo> FooFactory ();
-void FooConsumer ( std::unique_ptr<Foo> ptr );
+void FooConsumer (std::unique_ptr<Foo> ptr);
 ```
+Do not design your code to use shared ownership without reason. One such 
+reason is to avoid expensive copy operations, but you should only do this 
+if the performance benefits are significant, and the underlying object is 
+immutable (i.e. **std::shared\_ptr<const Foo>**). If you do use shared 
+ownership, prefer to use **std::shared_ptr**.
 
-Do not design your code to use shared ownership without reason. One such reason is to avoid expensive copy operations, but you should only do this if the performance benefits are significant, and the underlying object is immutable (i.e. **std::shared\_ptr<const Foo>**). If you do use shared ownership, prefer to use **std::shared_ptr**.
+Do not use **boost::scoped\_ptr** in new code unless you need to be 
+compatible with older versions of C++. Never use **linked\_ptr** or 
+**std::auto\_ptr**. In all three cases, use **std::unique\_ptr** instead.
 
-Do not use **boost::scoped\_ptr** in new code unless you need to be compatible with older versions of C++. Never use **linked\_ptr** or **std::auto\_ptr**. In all three cases, use **std::unique\_ptr** instead.
+## cpplint
 
-## cpplint ##
+[TODO: Use cpplint.py to detect style errors? The project does not currently
+ship a `CPPLINT.cfg`, and neither cpplint nor clang-format is run by CI.]
 
-[TODO: Use cpplint.py to detect style errors?]
-
-## Reference Arguments ##
+## Reference Arguments
 
 All parameters passed by reference should be labeled **const**.
 
-## Default Arguments ##
+## Default Arguments
 
-Prefer to not use default function paramaters. Prefer function overloading instead, if appropriate.
+Prefer to not use default function parameters. Prefer function overloading instead, if appropriate.
 
-## Friends ##
+## Friends
 
 OK to use **friend** classes and functions, within reason.
 
 Most classes should interact with other classes solely through their public members. However, in some cases friends are better than making a member public when you want to give only one other class access to it.
 
-## Exceptions ##
+## Exceptions
 
 Usage of C++ exceptions are not allowed due to (possibly biased?) performance concerns.
 
-## Run-Time Type Information (RTTI) ##
+## Run-Time Type Information (RTTI)
 
 [TODO]
 
-## Casting ##
+## Casting
 
 Use C++ casts like **static_cast<>()**. Do not use other cast formats like **int y = ( int ) x; or **int y = int ( x );**.
 
-## Preincrement and Predecrement ##
+## Preincrement and Predecrement
 
 Use prefix form (**++i**) of the increment and decrement operators with iterators and other template objects.
 
-## Use of const ##
+## Use of const
 
 Prefer to use **const** wherever it makes sense.
 
@@ -321,17 +419,17 @@ Prefer to use **const** wherever it makes sense.
 
 The **mutable** keyword is acceptable, within practical reason and kept to a minimum necessity.
 
-### Where to put the const ###
+### Where to put the const
 
 The keyword **const** must come first.
 
 [TODO: reconsider?]
 
-### Use of constexpr ###
+### Use of constexpr
 
 In C++11, use **constexpr** to define true constants or to ensure constant initialization.
 
-## Integer Types ##
+## Integer Types
 
 Of the built-in C++ integer types, the only one used is **int**. If a program needs a variable of a different size, you must use the precise-width integer types from **nomlib/types.hpp**, such as **nom::int32**. If your variable represents a value that could ever be greater than or equal to 2^31 (2GiB), use a 64-bit type such as **nom::int64**. Keep in mind that even if your value won't ever be too large for an **int**, it may be used in intermediate calculations which may require a larger type. When in doubt, choose a larger type. If **nomlib/types.hpp** does not contain the definition you need, prefer **<cstdint>** defined types.
 
@@ -342,7 +440,7 @@ Of the built-in C++ integer types, the only one used is **int**. If a program ne
 * Use care when converting integer types. Integer conversions and promotions can cause non-intuitive behavior.
 > An example of *non-intuitive behavior* is one particular self-perceived bug that plagued my mind when using **unsigned** 8-bit integers -- **nom::uint8**. I incorrectly assumed that **std::cout** should print these values as integers, when in truth, these values are, in fact, **unsigned** 8-bit characters -- **unsigned char**.
 
-### On Unsigned Integers ###
+### On Unsigned Integers
 
 Some people -- including some textbook authors and even my own assumption during the early development cycle -- recommend using **unsigned** types to represent numbers that are never negative. This is intended as a form of self-documentation. However, the advantages of such documentation are outweighed by the real bugs it can introduce. Consider:
 
@@ -357,13 +455,13 @@ This code will never terminate! Sometimes gcc will notice this bug and warn you,
 
 So, document that a variable is non-negative using assertions. Don't use an **unsigned** type.
 
-## 64-bit Portability ##
+## 64-bit Portability
 
 Code should be 64-bit and 32-bit friendly. Bear in mind problems of printing, comparisons, and structure alignment.
 
 [TODO]
 
-## Preprocessor Macros ##
+## Preprocessor Macros
 
 Be very cautious with macros. Prefer inline functions, **enum**s, and **const** variables to macros.
 
@@ -388,11 +486,11 @@ The following usage pattern will avoid many problems with macros -- if you use m
 
 * Prefer not using **##** to generate function/class/variable names.
 
-## 0 and nullptr/NULL ##
+## 0 and nullptr/NULL
 
 Use 0 for integers, 0.0 for reals, **nullptr** for pointers, and '\0' for **char**s.
 
-## Use of auto ##
+## Use of auto
 
 Use **auto** to avoid type names that are just clutter. Continue to use manifest type declarations when it helps readability, and never use **auto** for anything but local variables.
 
@@ -410,7 +508,7 @@ auto iter = m.find ( val );
 
 makes it more readable.
 
-## Brace Initialization ##
+## Brace Initialization
 
 Brace initializations are OK.
 
@@ -427,7 +525,7 @@ std::vector<std::string> v = { "foo", "bar" };
 std::map<int, std::string> m = { { 1, "one" }, { 2, "2" } };
 
 // braced-init-lists can be implicitly converted to return types.
-std::vector<int> test_function ( void )
+std::vector<int> test_function()
 {
   return {1, 2, 3};
 }
@@ -446,25 +544,25 @@ auto d = { 1.23}; // Bad -- d is now an std::initializer_list<double>
 auto d == double { 1.23 }; // Good -- d is a double, not an std::initializer_list
 ```
 
-## Lambda expressions ##
+## Lambda expressions
 
 [TODO]
 
-## Boost ##
+## Boost
 
-Use of the [Boost library](http://www.boost.org/) collection is OK, but one should consider using the superseded equivalents available in C++11 whenever possible -- i.e. use std::array instead of **boost::array**, and **std::unique\_ptr** or **std::shared\_ptr** instead of **boost:ptr**.
+Use of the [Boost library](http://www.boost.org/) collection is OK, but one should consider using the superseded equivalents available in C++14 whenever possible -- i.e. use std::array instead of **boost::array**, and **std::unique\_ptr** or **std::shared\_ptr** instead of **boost::ptr**.
 
-## C++11 ##
+## C++14
 
-Use libraries and language extensions from C++11 (formerly known as C++0x) when appropriate.
+Use libraries and language extensions from C++14 (formerly known as C++0x) when appropriate. The library targets are built as C++14 by default; configuring with `-DNOM_USE_CXX17=ON` switches them to C++17, which is experimental.
 
-* Portability of nomlib to other environments -- such as the Android and iOS platforms -- is a future consideration, and whenever knowledgeable, consider this before using C++11 features.
+* Portability of nomlib to other environments -- such as the Android and iOS platforms -- is a future consideration, and whenever knowledgeable, consider this before using C++14 features.
 
-## Naming ##
+## Naming
 
 The most important consistency rules are those governing the naming scheme. Naming rules are quite arbitrary, but consistency must be valued above all else.
 
-### General Naming Rules ###
+### General Naming Rules
 
 Function names, variable names, and filenames should be descriptive; eschew abbreviation.
 
@@ -483,7 +581,7 @@ int pc_reader;             // Bad -- Lots of things can be abbreviated "pc".
 int cstmr_id;              // Bad -- Deletes internal letters.
 ```
 
-### File Names ###
+### File Names
 
 File names of classes should follow the same naming convention as [Classes], whereas all other file names must be all lowercase. Underscores (**_**) and dashes (**-**) are acceptable and even encouraged whereever greater readability is achieved. Spacing in the file name are strictly forbidden.
 
@@ -491,7 +589,7 @@ File names of classes should follow the same naming convention as [Classes], whe
 
 * Source files must be placed under the **src** directory. Header files must be placed in the **include/nomlib** directory.
 
-### Type Names ###
+### Type Names
 
 Type names start with a capital letter and have a capital letter for each new word, with no underscores: **MyExcitingClass**, **MyExcitingEnum**.
 
@@ -524,11 +622,11 @@ enum UrlTableErrors
 }
 ```
 
-### Variable Names ###
+### Variable Names
 
 Variable names are all lowercase, with underscores between words. Class member variables have trailing underscores. For instance: **my\_exciting\_local\_variable**, **my\_exciting\_member\_variable\_**.
 
-#### Common Variable names ####
+#### Common Variable names
 
 For example:
 
@@ -538,7 +636,7 @@ std::string table_name;  // Good - uses underscore.
 std::string tablename;   // Good - all lowercase.
 ```
 
-#### Class Data Members ####
+#### Class Data Members
 
 Data members -- also called instance variables or member variables -- are lowercase with optional underscores like regular variable names.
 
@@ -551,7 +649,7 @@ string table_name_;   // OK to use underscores at the end.
 
 [TODO: consider enforcement of trailing underscores.]
 
-#### Struct Variables ####
+#### Struct Variables
 
 Data members in structs should be named like regular variables.
 
@@ -567,7 +665,7 @@ struct UrlTableProperties
 
 See [Structs vs. Classes] for a discussion of when to use a struct versus a class.
 
-### Constant Names ###
+### Constant Names
 <a id="Constant Names"></a>
 Constant names must be all uppercase, with underscores in between the words.
 
@@ -575,15 +673,15 @@ Constant names must be all uppercase, with underscores in between the words.
 const int DAYS\_IN\_THE_WEEK = 7;
 ```
 
-### Function Names ###
+### Function Names
 
 Function names must follow the same rules as [Variable Names].
 
-### Class Names ###
+### Class Names
 
 Class names must follow the same rules as [Type Names].
 
-#### Accessors and Mutators ####
+#### Accessors and Mutators
 
 Accessors and mutators -- getter and setter functions -- should match the name of the variable they are getting and setting. This shows an excerpt of a class whose instance variable is **num\_entries\_**.
 
@@ -597,7 +695,7 @@ class MyClass
       return num_entries_;
     }
 
-    void set_num_entries ( int num_entries )
+    void set_num_entries(int num_entries)
     {
       num_entries_ = num_entries;
     }
@@ -607,17 +705,17 @@ class MyClass
 };
 ```
 
-### Namespace Names ###
+### Namespace Names
 
 Namespace names are all lower-case, and based on project names and possibly their directory structure: **nom::json**, **nom::ui**.
 
 * See also [Namespaces].
 
-### Enumerator Names ###
+### Enumerator Names
 
 Enumerators should be named like [Class Names], i.e.: **EnumName**.
 
-### Macro Names ###
+### Macro Names
 
 Macros must be in all uppercase letters, following the same rules as [Constant Names](#Constant Names).
 
@@ -626,21 +724,21 @@ Macros must be in all uppercase letters, following the same rules as [Constant N
 #define PI_ROUNDED 3.0
 ```
 
-### Exceptions to Naming Rules ###
+### Exceptions to Naming Rules
 
 If you are naming something that is analogous to an existing C or C++ entity then you can follow the existing naming convention scheme.
 
-## Comments ##
+## Comments
 
 Whereas comments are very important, the best code is self-documenting. Giving sensible names to types and variables is much better than using obscure names that you must then explain through comments.
 
 * When writing your comments, try to write for your audience: the next contributor who will need to understand your code.
 
-### Comment Style ###
+### Comment Style
 
 Use either the **//** or **/* */** syntax, as long as you are consistent.
 
-### File Comments ###
+### File Comments
 
 Start each file with the description of nomlib as per the [github description](https://github.com/i8degrees/nomlib/), followed by the license boilerplate.
 
@@ -653,9 +751,9 @@ Start each file with the description of nomlib as per the [github description](h
 ```c++
 /******************************************************************************
 
-  nomlib - C++11 cross-platform game engine
+  nomlib - C++14 cross-platform game engine
 
-Copyright (c) 2013, 2014 Jeffrey Carpenter <i8degrees@gmail.com>
+Copyright (c) 2013, 2014, 2025, 2026 Jeffrey Carpenter <i8degrees@gmail.com>
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -681,7 +779,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ******************************************************************************/
 ```
 
-### Class Comments ###
+### Class Comments
 
 Every class definition should have an accompanying comment that describes what it is for.
 
@@ -693,11 +791,11 @@ class
 };
 ```
 
-### Function Comments ###
+### Function Comments
 
 Declaration comments describe use of the function; comments at the definition of a function describe operation.
 
-#### Function Declaration ####
+#### Function Declaration
 
 Every function declaration should have comments immediately preceding it that describe what the function does and how to use it. These comments should be descriptive ("Opens the file") rather than imperative ("Open the file"); the comment describes the function, it does not tell the function what to do. In general, these comments do not describe how the function performs its task. Instead, that should be left to comments in the function definition.
 
@@ -723,7 +821,7 @@ class
   // Resize the video surface, using an available rescaling algorithm.
   //
   // See the ResizeAlgorithm enum for choices.
-  bool resize ( enum ResizeAlgorithm scaling_algorithm );
+  bool resize(enum ResizeAlgorithm scaling_algorithm);
 };
 ```
 
@@ -731,17 +829,17 @@ class
 
 * When commenting constructors and destructors, remember that the person reading your code knows what constructors and destructors are for, so comments that just say something like "destroys this object" are not useful. Document what constructors do with their arguments (for example, if they take ownership of pointers), and what cleanup the destructor does. If this is trivial, you may skip the comment. It is quite common for destructors not to have a header comment.
 
-### Function Definitions ###
+### Function Definitions
 
 * If there is anything tricky about how a function does its job, the function definition should have an explanatory comment. For example, in the definition comment you might describe any coding tricks you use, give an overview of the steps you go through, or explain why you chose to implement the function in the way you did rather than using a viable alternative. For instance, you might mention why it must acquire a lock for the first half of the function but why it is not needed for the second half.
 
 * Note you should not just repeat the comments given with the function declaration, in the **.hpp** file or wherever. It's okay to recapitulate briefly what the function does, but the focus of the comments should be on how it does it.
 
-### Variable Comments ###
+### Variable Comments
 
 In general the actual name of the variable should be descriptive enough to give a good idea of what the variable is used for. In certain cases, more comments are required.
 
-#### Class Data Members ####
+#### Class Data Members
 
 Each class data member (also called an instance variable or member variable) should have a comment describing what it is used for. If the variable can take sentinel values with special meanings, such as a null pointer or -1, document this. For example:
 
@@ -753,7 +851,7 @@ private:
  int num_total_entries_;
 ```
 
-#### Global Variables ####
+#### Global Variables
 
 As with data members, all global variables should have a comment describing what they are and what they are used for. For example:
 
@@ -762,11 +860,11 @@ As with data members, all global variables should have a comment describing what
 const int NUM_TEST_CASES = 6;
 ```
 
-### Implementation Comments ###
+### Implementation Comments
 
 In your implementation you should have comments in tricky, non-obvious, interesting, or important parts of your code.
 
-#### Class Data Members ####
+#### Class Data Members
 
 Tricky or complicated code blocks should have comments before them. Example:
 
@@ -781,7 +879,7 @@ for ( int i = 0; i < result->size(); i++)
 }
 ```
 
-#### Line Comments ####
+#### Line Comments
 
 Also, lines that are non-obvious should get a comment at the end of the line. These end-of-line comments should be separated from the code by 2 spaces. Example:
 
@@ -810,7 +908,7 @@ DoSomethingElseThatIsLonger();  // Comment here so there are two spaces between
 DoSomething(); /* For trailing block comments, one space is fine. */
 ```
 
-#### nullptr/NULL, true/false, 1, 2, 3, ... ####
+#### nullptr/NULL, true/false, 1, 2, 3, ...
 
 When you pass in a null pointer, boolean, or literal integer values to functions, you should consider adding a comment about what they are, or make your code self-documenting by using constants. For example, compare:
 
@@ -820,6 +918,8 @@ bool success = CalculateSomething ( interesting_value,
                                     false,
                                     nullptr
                                   );  // Bad -- What are these arguments??
+```
+
 versus:
 
 ```c++
@@ -843,7 +943,7 @@ bool success = CalculateSomething ( interesting_value,
                                   );
 ```
 
-#### Don'ts ####
+#### Don'ts
 
 Note that you should never describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
 
@@ -854,7 +954,7 @@ Note that you should never describe the code itself. Assume that the person read
 //  Geez.  What a useless comment.
 ```
 
-### Punctuation, Spelling and Grammar ###
+### Punctuation, Spelling and Grammar
 
 Pay attention to punctuation, spelling, and grammar; it is easier to read well-written comments than badly written ones.
 
@@ -862,7 +962,7 @@ Pay attention to punctuation, spelling, and grammar; it is easier to read well-w
 
 * Although it can be frustrating to have a code reviewer point out that you are using a comma when you should be using a semicolon, it is very important that source code maintain a high level of clarity and readability. Proper punctuation, spelling, and grammar help with that goal.
 
-### TODO Comments ###
+### TODO Comments
 
 Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect.
 
@@ -873,7 +973,7 @@ Use TODO comments for code that is temporary, a short-term solution, or good-eno
 // TODO (Zeke): Change this to use relations.
 ```
 
-### Deprecation Comments ###
+### Deprecation Comments
 
 Mark deprecated interface points with **DEPRECATED** comments.
 
@@ -883,11 +983,11 @@ Mark deprecated interface points with **DEPRECATED** comments.
 
 * New code should not contain calls to deprecated interface points. Use the new interface point instead.
 
-## Formatting ##
+## Formatting
 
-### Line Length ###
+### Line Length
 
-Each line of text in your code should be, at most, 80 characters long.
+Each line of text in your code should be, at most, 78 characters long.
 
 * Exception: if a comment line contains an example command or a literal URL longer than 80 characters, that line may be longer than 80 characters for ease of cut and paste.
 
@@ -895,7 +995,7 @@ Each line of text in your code should be, at most, 80 characters long.
 
 * Exception: you needn't be concerned about header guards that exceed the maximum length.
 
-### Non-ASCII Characters ###
+### Non-ASCII Characters
 
 Non-ASCII characters should be rare, and must use UTF-8 formatting.
 
@@ -907,13 +1007,13 @@ Non-ASCII characters should be rare, and must use UTF-8 formatting.
 
 * You shouldn't use the C++11 **char16\_t** and **char32\_t** character types, since they're for non-UTF-8 text. For similar reasons you also shouldn't use **wchar\_t** -- unless you're writing code that interacts with the Windows API, which uses **wchar\_t** extensively.
 
-### Spaces vs. Tabs ###
+### Spaces vs. Tabs
 
 Use only spaces, and indent 2 spaces at a time.
 
 * Do **not** use tabs in your code. It is suggested that you set your editor to emit spaces when you hit the tab key.
 
-### Function Declarations and Definitions ###
+### Function Declarations and Definitions
 
 Return type on the same line as function name, parameters on the same line if they [fit](#Line length).
 
@@ -971,7 +1071,7 @@ Some points to note:
 
 * Default indentation is 2 spaces.
 
-### Function Calls ###
+### Function Calls
 
 On one line if it fits; otherwise, wrap arguments at the parenthesis.
 
@@ -1001,7 +1101,7 @@ bool retval = do_something  (
                             );
 ```
 
-### Braced Initializer Lists ###
+### Braced Initializer Lists
 
 Format a braced list exactly like you would format a function call in its place.
 
@@ -1050,15 +1150,15 @@ MyType m =  {
             };
 ```
 
-### Conditionals ###
+### Conditionals
 
 [TODO]
 
-### Loops and Switch Statements ###
+### Loops and Switch Statements
 
 [TODO]
 
-### Pointer and Reference Expressions ###
+### Pointer and Reference Expressions
 
 No spaces around period or arrow. Pointer operators do not have trailing spaces.
 
@@ -1088,11 +1188,11 @@ const string& str;  // Good
 
 You should do this consistently within a single file, so, when modifying an existing file, use the style in that file.
 
-### Boolean Expressions ###
+### Boolean Expressions
 
 [TODO]
 
-### Return Values ###
+### Return Values
 
 Do not needlessly surround the return expression with parentheses.
 Use parentheses in **return expr;** only where you would use them in **x = expr;**.
@@ -1109,11 +1209,11 @@ return ( value );                 // Bad -- You wouldn't write var = (value);
 return ( result );                // Bad -- return is not a function!
 ```
 
-### Variable and Array Initialization ###
+### Variable and Array Initialization
 
 [TODO]
 
-### Preprocessor Directives ###
+### Preprocessor Directives
 
 The hash mark that starts a preprocessor directive should always be at the beginning of the line.
 
@@ -1144,7 +1244,7 @@ if (lopsided_score)
 }
 ```
 
-### Class Format ###
+### Class Format
 
 Sections in public, protected and private order, each indented two space.
 
@@ -1152,21 +1252,23 @@ The basic format for a class declaration -- lacking the comments, see [Class Com
 
 ```c++
 class MyClass:
-                public InheritedClass
+    public InheritedClass
 {
   public:             // two space indent
-    MyClass ( void ); // four space indent
-    explicit MyClass ( nom::int32 some_var );
-    ~MyClass ( void ) {}
-// Note the blank line here; also, getters should *always* be declared first
-    nom::int32 some_function ( void ) const;
-    nom::int32 some_other_function ( void ) const;
-// Note the blank line here; setters should *always* be declared last
-    void set_some_var ( nom::int32 some_var );
-    void set_some_other_var ( nom::int32 some_other_var );
+    MyClass(); // four space indent
+    explicit MyClass(nom::int32 some_var);
+    ~MyClass() {}
+
+    // Note the blank line here; also, getters should *always* be declared first
+    nom::int32 some_function() const;
+    nom::int32 some_other_function() const;
+
+    // Note the blank line here; setters should *always* be declared last
+    void set_some_var(nom::int32 some_var);
+    void set_some_other_var(nom::int32 some_other_var);
 // Note the blank line here
 private:                                // two space indent
-  bool some_internal_function ( void ); // four space indent
+  bool some_internal_function();
   nom::int32 some_var_;
   nom::int32 some_other_var_;
 };
@@ -1186,46 +1288,52 @@ Things to note:
 
 See [Declaration Order](#Declaration Order) for rules on ordering declarations within each of these sections.
 
-### Constructor Initializer Lists ###
+### Constructor Initializer Lists
 
 [TODO]
 
-### Namespace Formatting ###
+### Namespace Formatting
 
 [TODO]
 
-### Horizontal Whitespace ###
+### Horizontal Whitespace
 
 [TODO]
 
-### Vertical Whitespace ###
+### Vertical Whitespace
 
 [TODO]
 
-### Trailing Whitespace ###
+### Trailing Whitespace
 
 Remove all trailing whitespace. This includes whitespace appearing on a blank line.
 
-## Exceptions to the Rules ##
+## Exceptions to the Rules
 
-### Existing Non-conformant Code ###
+### Existing Non-conformant Code
 
 You may diverge from the rules when dealing with code that does not conform to this style guide.
 
-## Misc ##
+## Misc
 
 Implementation code belongs in **.cpp** files, and we do not like to have much actual code in **.hpp** files unless there is a readability or performance advantage.
 
-### Convenience template classes ###
+### Convenience template classes
 
-* Feel free to base your initial class or function off the provided **Template.cpp** and **Template.hpp** files provided under the project root directory.
+* Feel free to base your initial class or function off the provided **Template.cpp** and **Template.hpp** files provided under `Resources/SharedSupport/`.
 
-### Debugging and Logging ###
+### Debugging and Logging
 
 Prefer using **NOM_LOG_INFO** and **NOM_LOG_ERR** for logging output, and **NOM_ASSERT** instead of **assert**. See also **nomlib/config.hpp**.
 
-## References ##
+## References
 
-1. http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
+1. https://google.github.io/styleguide/cppguide.html
 2. http://geosoft.no/development/cppstyle.html
 3. http://www.wxwidgets.org/develop/standard.htm#no_ternarywithobjects
+
+The formatting and static-analysis rules codified in the repository root
+`.clang-format` and `.clang-tidy` files are derived from this guide. Neither is
+run by CI; apply them to new code and to files you already touch rather than
+reformatting the tree.
+
