@@ -1,0 +1,355 @@
+From b9f1c3c69de025f3c85361daa782f6830f9fd213 Mon Sep 17 00:00:00 2001
+From: Jeffrey Carpenter <1329364+i8degrees@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 18:04:49 -0600
+Subject: [PATCH] (WIP/feat) Specialized windows hpp w/ WIN32_LEAN_AND_MEAN
+
+This patch has never been compiled nor tested, so beware!
+
+- src/CMakeLists.txt - The PCH and `libtarget` additions
+are ideal and may not play out in reality once we attempt
+a build on Windows.
+
+1. https://share.google/aimode/rD6WNAeQJ1B7CTd63
+2. https://share.google/aimode/lmdySMhHDRrDeZ1Qk
+3. https://share.google/aimode/lXbQ9TS18aK9HUt15
+4. https://share.google/aimode/lOyp8ABxXZ6SQKrGx
+5. https://share.google/aimode/yO3wEejdDXb5gylDm
+6. https://share.google/aimode/RDS8wZ36Jewkkrvys
+
+On branch feature/windows-port-lean-and-mean
+Changes to be committed:
+        modified:   examples/GameOfLife/main.cpp
+        modified:   include/nomlib/core/WindowsConsoleOutput.hpp
+	new file:   include/nomlib/core/win_include.hpp
+	modified:   include/nomlib/math/Color4.hpp
+	modified:   include/nomlib/math/Size2.hpp
+	modified:   include/nomlib/system/SDL_helpers.hpp
+	modified:   include/nomlib/types.hpp
+	modified:   src/CMakeLists.txt
+	modified:   src/system/windows/WinFile.cpp
+---
+ examples/GameOfLife/main.cpp                 |  4 +-
+ include/nomlib/core/WindowsConsoleOutput.hpp |  2 +-
+ include/nomlib/core/win_include.hpp          | 92 ++++++++++++++++++++
+ include/nomlib/math/Color4.hpp               | 14 +--
+ include/nomlib/math/Size2.hpp                | 12 ---
+ include/nomlib/system/SDL_helpers.hpp        | 14 ---
+ include/nomlib/types.hpp                     | 12 ---
+ src/CMakeLists.txt                           | 57 ++++++++++++
+ src/system/windows/WinFile.cpp               |  3 +-
+ 9 files changed, 158 insertions(+), 52 deletions(-)
+ create mode 100644 include/nomlib/core/win_include.hpp
+
+diff --git a/examples/GameOfLife/main.cpp b/examples/GameOfLife/main.cpp
+index c3c185e4..23f57c7e 100644
+--- a/examples/GameOfLife/main.cpp
++++ b/examples/GameOfLife/main.cpp
+@@ -18,9 +18,9 @@
+ #include "texture.h"
+ 
+ #ifndef __MINGW32__
+-//#include "SDL/SDL_rotozoom.h"
++  //#include "SDL/SDL_rotozoom.h"
+ #else
+-#include "Windows.h"
++  #include "nomlib/core/win_include.hpp"
+ #endif
+ 
+ #ifdef EMSCRIPTEN
+diff --git a/include/nomlib/core/WindowsConsoleOutput.hpp b/include/nomlib/core/WindowsConsoleOutput.hpp
+index ed2227ce..f1723e25 100644
+--- a/include/nomlib/core/WindowsConsoleOutput.hpp
++++ b/include/nomlib/core/WindowsConsoleOutput.hpp
+@@ -31,7 +31,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ #include <memory>
+ 
+-#include <windows.h>
++#include "nomlib/core/win_include.hpp"
+ #include <winnt.h>
+ 
+ #include "export.hpp"
+diff --git a/include/nomlib/core/win_include.hpp b/include/nomlib/core/win_include.hpp
+new file mode 100644
+index 00000000..f83afcc4
+--- /dev/null
++++ b/include/nomlib/core/win_include.hpp
+@@ -0,0 +1,92 @@
++/******************************************************************************
++
++  nomlib - C++14 cross-platform game engine
++
++Copyright (c) 2013, 2014, 2025, 2026
++Jeffrey Carpenter <i8degrees@gmail.com>
++All rights reserved.
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are met:
++
++1. Redistributions of source code must retain the above copyright notice, this
++   list of conditions and the following disclaimer.
++2. Redistributions in binary form must reproduce the above copyright notice,
++   this list of conditions and the following disclaimer in the documentation
++   and/or other materials provided with the distribution.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
++ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
++ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++
++******************************************************************************/
++#ifndef NOMLIB_CORE_WIN_INCLUDE_HPP
++#define NOMLIB_CORE_WIN_INCLUDE_HPP
++
++// IMPORTANT(JEFF): Replace all instances of <windows.h> used inside nomlib
++// with this header file -- <nomlib/core/win_include.h>
++//
++// Always include this header file *before* any third-party headers that may
++// pull in <windows.h> on their own.
++#if defined(_WIN32) || defined(_WIN64)
++
++#include <windows.h>
++
++// ============================================================================
++// Undefine common global macros that frequently collide with C++ codebases
++// ============================================================================
++
++// GDI & Graphics collisions (from <wingdi.h>)
++#ifdef RGB
++  #undef RGB
++#endif
++
++// Logging & Error enum collisions (from <wingdi.h> / <winerror.h>)
++#ifdef ERROR
++  #undef ERROR
++#endif
++
++// Legacy 16-bit pointer keywords (from <minwindef.h>)
++#ifdef near
++  #undef near
++#endif
++
++#ifdef far
++  #undef far
++#endif
++
++// Common method/enum name collisions
++#ifdef DELETE
++  #undef DELETE
++#endif
++
++#ifdef IN
++  #undef IN
++#endif
++
++#ifdef OUT
++  #undef OUT
++#endif
++
++#ifdef GetMessage
++  #undef GetMessage
++#endif
++
++#ifdef CreateWindow
++  #undef CreateWindow
++#endif
++
++#ifdef Yield
++  #undef Yield
++#endif
++
++#endif // _WIN32 || _WIN64
++#endif // NOMLIB_CORE_WIN_INCLUDE_HPP
++
+diff --git a/include/nomlib/math/Color4.hpp b/include/nomlib/math/Color4.hpp
+index bd3da664..dc18a821 100644
+--- a/include/nomlib/math/Color4.hpp
++++ b/include/nomlib/math/Color4.hpp
+@@ -35,16 +35,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include "export.hpp"
+ #include "nomlib/config.hpp"
+ 
+-// FIXME: The following declaration is necessary in order to avoid a very
+-// nasty compiling conflict that can happen under Windows anytime the
+-// windef.h header file is included (commonly from windows.h), due to min and
+-// max macros being declared there. This is why macros are evil.
+-//
+-// http://support.microsoft.com/kb/143208
+-// http://stackoverflow.com/questions/5004858/stdmin-gives-error
+-#if defined( NOM_PLATFORM_WINDOWS )
+-  #undef min
+-  #undef max
++#if defined(NOM_PLATFORM_WINDOWS)
++  #ifundef NOMINMAX
++    #define NOMINMAX
++  #endif
+ #endif
+ 
+ namespace nom {
+diff --git a/include/nomlib/math/Size2.hpp b/include/nomlib/math/Size2.hpp
+index 89cb6716..fe30c8fd 100644
+--- a/include/nomlib/math/Size2.hpp
++++ b/include/nomlib/math/Size2.hpp
+@@ -35,18 +35,6 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include "nomlib/config.hpp"
+ #include "export.hpp"
+ 
+-// FIXME: The following declaration is necessary in order to avoid a very
+-// nasty compiling conflict that can happen under Windows anytime the
+-// windef.h header file is included (commonly from windows.h), due to min and
+-// max macros being declared there. This is why macros are evil.
+-//
+-// http://support.microsoft.com/kb/143208
+-// http://stackoverflow.com/questions/5004858/stdmin-gives-error
+-#if defined( NOM_PLATFORM_WINDOWS )
+-  #undef min
+-  #undef max
+-#endif
+-
+ namespace nom {
+ 
+ /// \brief Delimiter character to use with << operator
+diff --git a/include/nomlib/system/SDL_helpers.hpp b/include/nomlib/system/SDL_helpers.hpp
+index 219dff92..bce6ba91 100644
+--- a/include/nomlib/system/SDL_helpers.hpp
++++ b/include/nomlib/system/SDL_helpers.hpp
+@@ -40,20 +40,6 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include "nomlib/math/Size2.hpp"
+ #include "nomlib/math/Point2.hpp"
+ 
+-// FIXME: The following declaration is necessary in order to avoid a very
+-// nasty compiling conflict that can happen under Windows anytime the
+-// wingdi.h header file is included (commonly from windows.h), due to min and
+-// max macros being declared there. This is why macros are evil.
+-//
+-// In this case, it's probably not a bad idea to rename our RGB functions...
+-// seeing as they are terrible names for a function description, anyhow!
+-//
+-// http://support.microsoft.com/kb/143208
+-// http://stackoverflow.com/questions/5004858/stdmin-gives-error
+-#if defined( NOM_PLATFORM_WINDOWS )
+-  #undef RGB
+-#endif
+-
+ // SDL2_TTF forwards compatibility check
+ //
+ // This implementation code was written with the assumption of SDL2_ttf
+diff --git a/include/nomlib/types.hpp b/include/nomlib/types.hpp
+index 19b59369..4a0fbfda 100644
+--- a/include/nomlib/types.hpp
++++ b/include/nomlib/types.hpp
+@@ -54,18 +54,6 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+                         // STUB
+ #endif
+ 
+-// FIXME: The following declaration is necessary in order to avoid a very
+-// nasty compiling conflict that can happen under Windows anytime the
+-// windef.h header file is included (commonly from windows.h), due to min and
+-// max macros being declared there. This is why macros are evil.
+-//
+-// http://support.microsoft.com/kb/143208
+-// http://stackoverflow.com/questions/5004858/stdmin-gives-error
+-#if defined( NOM_PLATFORM_WINDOWS )
+-  #undef min
+-  #undef max
+-#endif
+-
+ // Borrowed from /usr/include/MacTypes.h && /usr/include/objc/objc.h:
+ #ifndef NULL
+   #if defined( NOM_COMPILER_FEATURE_NULLPTR )
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 52973764..b2f6bc36 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -22,6 +22,62 @@ set(SDL2_BUILDING_LIBRARY true) # Do not link SDL2main; we do this explicitly
+ ### Environment variables we set that influence the settings in config.hpp
+ #
+ 
++# SEE ALSO
++# 1. nomlib/core/win_include.hpp
++#
++# WIN32_LEAN_AND_MEAN - avoids winsock.h & other legacy APIs when using
++# <windows.h>
++# NOMINMAX - prevents breaking std::min and std::max func
++# NOGDI - strips wingdi.h, inclduing RGB, ERROR, Rectangle, etc.
++# STRICT - (optional) enable stronger Windows handle type checking
++if(WIN32 OR NOM_USE_LEAN_WIN32)
++  # equivalent to #define NOMINMAX before including
++  # header file <windows.h>
++  target_compile_definitions(libtarget PRIVATE
++    WIN32_LEAN_AND_MEAN
++    # std::min and std::max
++    NOMINMAX
++    NOGDI
++    STRICT
++  )
++
++  #add_compile_definitions("NOMINMAX")
++  # equivalent to #define WIN32_LEAN_AND_MEAN before including
++  # header file <windows.h>
++  #add_compile_definitions("WIN32_LEAN_AND_MEAN")
++
++  set(WIN_WRAPPER_HEADER
++    "${CMAKE_CURRENT_SOURCE_DIR}/include/nomlib/core/win_include.hpp"
++  )
++
++  # TODO(JEFF): Compile a list of the most frequently used standard library
++  # headers in use (project-wide scope). Add the list here.
++  target_precompile_headers(libtarget PRIVATE
++    $<$<PLATFORM_ID:Windows>:"${WIN_WRAPPER_HEADER}"
++      <vector>
++      <string>
++      <memory>
++  )
++
++  target_compile_options(libtarget PRIVATE
++    $<$<CXX_COMPILER_ID:MSVC>:/FI"${WIN_WRAPPER_HEADER}">
++    $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-include "${WIN_WRAPPER_HEADER}">
++  )
++
++  # To share a single precompiled win_include.h across multiple targets,
++  # create a dedicated PCH owner target (such as a core static library or an
++  # OBJECT library) and link downstream targets to it using
++  # target_precompile_headers(... REUSE_FROM ...).
++  # 1. https://share.google/aimode/x9pwob96IKDRYUhx8
++  # 2. https://share.google/aimode/8uEKB3HUUjbqIabV6
++
++  # Skip PCH for specific files if necessary:
++  #set_source_files_properties(third_party/legacy_gdi_file.cpp PROPERTIES
++  #  SKIP_PRECOMPILE_HEADERS ON
++  #)
++
++endif(WIN32 OR NOM_USE_LEAN_WIN32)
++
+ if(SDL2_FOUND) # config.hpp.in vars
+   # >> Define our internal assertion macros to use SDL2 assert facilities,
+   # >> as opposed to the standard C run-time assertions handler.
+@@ -199,3 +255,4 @@ endif(NOM_BUILD_SERIALIZERS_UNIT)
+ if(NOM_BUILD_SYSTEM_UNIT)
+   add_subdirectory("system")
+ endif(NOM_BUILD_SYSTEM_UNIT)
++
+diff --git a/src/system/windows/WinFile.cpp b/src/system/windows/WinFile.cpp
+index 76b13c80..b563880c 100644
+--- a/src/system/windows/WinFile.cpp
++++ b/src/system/windows/WinFile.cpp
+@@ -28,8 +28,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
+ #include "nomlib/system/windows/WinFile.hpp"
+ 
++#include "nomlib/core/win_include.hpp"
++
+ // Private headers (third-party libs)
+-#include <windows.h>
+ #include <shlobj.h>
+ #include <tchar.h>
+ #include <strsafe.h>
+-- 
+2.55.0
+
